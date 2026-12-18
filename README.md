@@ -1,8 +1,8 @@
-# K-Saju — Korean Four Pillars (Web App / PWA)
+# Four Pillars — Eastern Birth Chart & Five Elements (Web App / PWA)
 
-A refined, hanji-and-ink English web app that reads your Korean **Four Pillars (사주)** — Day Master, Five Elements balance, the **2027 Ding-Wei (丁未) Yin Fire Goat** forecast and **compatibility (궁합)** — entirely in the browser.
+A refined, hanji-and-ink English web app that reads your **Four Pillars (四柱)** — Day Master, Five Elements balance, the **2027 Ding-Wei (丁未) Yin Fire Goat** forecast and **compatibility** — entirely in the browser. Enter an optional **MBTI** and **blood type** and **Grandma's Crystal-Ball Reading** braids all three into her warm, teasing oracle voice (with a brief crystal-ball shimmer on first reveal).
 
-- **Files:** `index.html` (self-contained app: HTML + CSS + JS + vector emblems), `manifest.json`, `sw.js` (offline cache `k-saju-v1`), `icons/`.
+- **Files:** `index.html` (self-contained app: HTML + CSS + JS + vector emblems, including the flat-vector Oracle Grandma illustration), `manifest.json`, `sw.js` (offline cache `four-pillars-v1`), `icons/`.
 - **No build step, no server, no account.** Everything is computed client-side and kept in `localStorage`.
 
 ---
@@ -33,12 +33,12 @@ At the very top of the `<script>` block in `index.html`:
 
 ```js
 var GUMROAD_PRODUCT_ID = 'O_1taMA3Rn4i8IsIaKlwnw=='; // ← your Gumroad product ID
-var GUMROAD_PRODUCT_URL = 'https://tndyd1749.gumroad.com/l/k-saju-pro'; // ← your product URL
+var GUMROAD_PRODUCT_URL = 'https://tndyd1749.gumroad.com/l/four-pillars-pro'; // ← your product URL
 var ENABLE_DEMO_PRO = false; // keep false in production
 ```
 
 - Replace `GUMROAD_PRODUCT_ID` with the product ID from your Gumroad product (the value sent as `product_id` to `https://api.gumroad.com/v2/licenses/verify`). Until you do, the license field shows a clear "not connected yet" message.
-- `GUMROAD_PRODUCT_URL` is where the **Get K-Saju Pro — $5** button points.
+- `GUMROAD_PRODUCT_URL` is where the **Get Four Pillars Pro — $5** button points.
 - Leave `ENABLE_DEMO_PRO = false` for production.
 
 ### How licensing works
@@ -46,14 +46,14 @@ var ENABLE_DEMO_PRO = false; // keep false in production
 1. The customer buys on Gumroad and receives a license key.
 2. In the app they open the Pro sheet (banner, top pill or the About tab) and paste the key.
 3. The app POSTs `product_id`, `license_key` and `increment_uses_count=false` to `https://api.gumroad.com/v2/licenses/verify`.
-4. On `success: true` (and not refunded / disputed / chargebacked) the key is saved in `localStorage` (`ksaju.v1`) and Pro unlocks on that device: the four-pillar matrix, Ten Gods summary, 2027 deep forecast and the Match tab.
+4. On `success: true` (and not refunded / disputed / chargebacked) the key is saved in `localStorage` (`fourpillars.v1`) and Pro unlocks on that device: the four-pillar matrix, Ten Gods summary, 2027 deep forecast and the Match tab.
 5. Pro **removes `#ad-banner` from the DOM entirely**.
 
 > Pro is stored locally and verified at activation time; it is not re-checked on every load (so the app keeps working offline).
 
 ## 4. QA hook
 
-`window.__ksaju` is exposed for automated tests:
+`window.__fourPillars` is exposed for automated tests:
 
 | member | purpose |
 | --- | --- |
@@ -63,23 +63,24 @@ var ENABLE_DEMO_PRO = false; // keep false in production
 | `getState()` / `isPro()` | current state (`birth`, `license`, `tab`, `match`) and Pro flag |
 | `activatePro(key, source)` / `deactivatePro()` / `reset()` | simulate Pro for QA, turn it off again, or clear all data |
 | `openSheet()` / `closeSheet()` / `renderAll()` / `verifyLicense()` | UI controls |
+| `setOracleDelay(ms)` / `finishOracle()` / `oracleReading(ch, pro)` / `mbtiTypes` | crystal-ball reveal timing (0 skips it for QA), skip the gaze overlay, render the oracle card, MBTI table |
 
 Example (DevTools console):
 
 ```js
-__ksaju.activatePro('QA-TEST-KEY', 'qa'); // unlocks Pro & removes the banner
-__ksaju.reset();                          // back to a clean first run
+__fourPillars.activatePro('QA-TEST-KEY', 'qa'); // unlocks Pro & removes the banner
+__fourPillars.reset();                          // back to a clean first run
 ```
 
 ## 5. Calculation notes
 
 - **Year pillar** — turns at Li Chun (立春, solar longitude 315°), not 1 January. 60-cycle anchored so 1984 = 甲子, 2026 = 丙午, 2027 = 丁未.
-- **Month pillar** — 12 solar-term boundaries located by solving the Sun's apparent longitude (Meeus low-precision formula, accurate to a few minutes), read in Korean Standard Time (UTC+9). Month stems by the Five Tigers rule (오호둔법).
+- **Month pillar** — 12 solar-term boundaries located by solving the Sun's apparent longitude (Meeus low-precision formula, accurate to a few minutes), read in UTC+9 standard time. Month stems by the Five Tigers rule.
 - **Day pillar** — Julian Day Number, anchored to 2000-01-01 = 戊午 (and 1900-01-01 = 甲戌).
-- **Hour pillar** — 2-hour branches + Five Rats rule (오자두법). Optional: unknown time leaves the hour pillar open and counts 6 characters instead of 8.
-- **Ten Gods (십신)** — relation of every stem and branch (main hidden stem) to the Day Master.
+- **Hour pillar** — 2-hour branches + Five Rats rule. Optional: unknown time leaves the hour pillar open and counts 6 characters instead of 8.
+- **Ten Gods** — relation of every stem and branch (main hidden stem) to the Day Master.
 - **Compatibility** — Day Master element relation (max 40), Day branch chemistry incl. 六合 / 三合 / 六沖 (max 30) and combined Five-Element completion (max 30) → score out of 100 with three tiers of advice.
-- Solar-term boundaries are computed for **KST**; births on the edge of a term date far from Korea can shift by one pillar. The day changes at midnight (some traditions change it at 23:00 for the late Rat hour).
+- Solar-term boundaries are computed for UTC+9; births on the edge of a term date far from that time zone can shift by one pillar. The day changes at midnight (some traditions change it at 23:00 for the late Rat hour).
 
 ## 6. Privacy & network
 

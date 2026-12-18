@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#FAF6EE">
 <meta name="color-scheme" content="light">
-<title>K-Saju — Korean Four Pillars &amp; 2027 Forecast</title>
-<meta name="description" content="K-Saju reads your Korean Four Pillars (사주) — Day Master, Five Elements balance and the 2027 Ding-Wei Yin Fire Goat forecast — in quiet, careful English. Works offline in your browser. No account.">
+<title>Four Pillars — Eastern Birth Chart &amp; 2027 Forecast</title>
+<meta name="description" content="Four Pillars reads your Eastern birth chart — Day Master, Five Elements balance and the 2027 Ding-Wei Yin Fire Goat forecast — in quiet, careful English. Works offline in your browser. No account.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="K-Saju">
+<meta name="apple-mobile-web-app-title" content="Four Pillars">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   K-SAJU — Hanji & Ink Editorial Stylesheet
+   FOUR PILLARS — Hanji & Ink Editorial Stylesheet
    ============================================================ */
 :root {
   --paper: #FAF6EE;
@@ -529,12 +529,60 @@ svg use { pointer-events: none; }
   .el-row { grid-template-columns: 76px 1fr 50px; }
 }
 
+/* ---------- Crystal-Ball Oracle ---------- */
+.select-wrap { position: relative; }
+.select-wrap:after { content: ''; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.select-wrap select { padding-right: 30px; text-overflow: ellipsis; }
+.oracle-card { position: relative; overflow: hidden; padding: 18px 16px 16px; background: linear-gradient(180deg, #FBF3E2 0%, var(--paper-2) 55%, #FBF6EA 100%); }
+.oracle-card:before { content: ''; position: absolute; right: -46px; top: -52px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(240, 196, 108, .42) 0%, rgba(240, 196, 108, 0) 68%); pointer-events: none; }
+.oracle-head { display: flex; align-items: center; gap: 12px; position: relative; }
+.oracle-avatar { width: 62px; height: 62px; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--line-2); background: radial-gradient(circle at 50% 42%, #FCF4DF 0%, #F1E3C6 72%, #E9D7B2 100%); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.oracle-avatar svg { width: 58px; height: 62px; display: block; }
+.oracle-head .eyebrow { color: var(--seal); }
+.oracle-head .sec-title { font-size: 24px; margin-top: 2px; }
+.oracle-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.oracle-tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border: 1px solid var(--line-2); border-radius: 2px; font-size: 8.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); background: rgba(251, 248, 242, .8); }
+.oracle-voice { position: relative; font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.35; color: var(--seal); margin-top: 14px; }
+.oracle-thread { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.oracle-thread h4 { font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.oracle-thread p { font-size: 12.5px; line-height: 1.62; color: var(--ink-soft); margin-top: 5px; }
+.oracle-thread p b { color: var(--ink); }
+.oracle-thread .t-han { font-family: var(--han); color: var(--seal); }
+.oracle-braid { margin-top: 14px; padding: 12px 13px; background: rgba(250, 246, 238, .8); border: 1px solid var(--line); border-left: 2px solid var(--seal); border-radius: 2px; }
+.oracle-braid h4 { font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--seal); }
+.oracle-braid p { font-size: 13px; line-height: 1.62; color: var(--ink); margin-top: 5px; }
+.oracle-veil { margin-top: 14px; padding: 13px 13px 14px; border: 1px dashed var(--line-2); border-radius: 3px; background: rgba(243, 236, 224, .7); }
+.oracle-veil .v-title { display: flex; align-items: center; gap: 6px; font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.oracle-veil .v-title .ico { width: 12px; height: 12px; color: var(--seal); }
+.oracle-veil p { font-size: 12px; line-height: 1.6; color: var(--ink-soft); margin-top: 6px; }
+.oracle-veil.is-open { border-style: solid; border-color: var(--line-2); background: rgba(251, 248, 242, .9); }
+.oracle-veil.is-open .v-title { color: var(--seal); }
+.oracle-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+.oracle-foot { font-size: 10px; color: var(--muted); line-height: 1.5; margin-top: 12px; }
+
+/* oracle gaze overlay */
+.oracle-overlay { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: rgba(250, 246, 238, .988); opacity: 1; transition: opacity .22s ease; cursor: pointer; overflow: hidden; }
+.oracle-overlay.is-out { opacity: 0; }
+.oracle-stage { position: relative; width: 100%; padding: 0 26px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.oracle-halo { position: absolute; top: 42%; left: 50%; width: 330px; height: 330px; margin: -165px 0 0 -165px; border-radius: 50%; background: radial-gradient(circle, rgba(242, 197, 104, .6) 0%, rgba(242, 197, 104, .22) 42%, rgba(242, 197, 104, 0) 70%); animation: oraclePulse 1.6s ease-in-out infinite; pointer-events: none; }
+.oracle-art-wrap { position: relative; width: 222px; height: 236px; animation: oracleRise .7s cubic-bezier(.2, .7, .2, 1) both; }
+.oracle-art { width: 100%; height: 100%; display: block; }
+.oracle-shimmer { position: absolute; left: 31%; top: 55%; width: 38%; height: 34%; overflow: hidden; border-radius: 50%; pointer-events: none; opacity: .95; }
+.oracle-shimmer:before { content: ''; position: absolute; top: -8%; bottom: -8%; left: -30%; width: 26px; background: linear-gradient(90deg, rgba(255, 246, 220, 0), rgba(255, 246, 220, .9), rgba(255, 246, 220, 0)); transform: skewX(-18deg); animation: oracleShimmer 1.15s ease-in-out infinite; }
+.oracle-whisper { position: relative; font-family: var(--serif); font-style: italic; font-size: 20px; line-height: 1.35; color: var(--seal); margin-top: 16px; animation: oracleFade .8s ease .15s both; }
+.oracle-sub { position: relative; font-size: 9.5px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 10px; animation: oracleFade .8s ease .35s both; }
+@keyframes oraclePulse { 0%, 100% { transform: scale(.9); opacity: .55; } 50% { transform: scale(1.12); opacity: 1; } }
+@keyframes oracleRise { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes oracleFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes oracleShimmer { 0% { left: -30%; opacity: 0; } 30% { opacity: .9; } 100% { left: 106%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .oracle-halo, .oracle-art-wrap, .oracle-shimmer:before, .oracle-whisper, .oracle-sub { animation: none; } }
+
 </style>
 </head>
 <body>
 <svg id="svg-defs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
   <defs>
-    <!-- Korean seal / stamp -->
+    <!-- Vermilion seal / stamp -->
     <symbol id="s-seal" viewBox="0 0 48 48">
       <rect x="2" y="2" width="44" height="44" rx="5" fill="currentColor"/>
       <rect x="6.2" y="6.2" width="35.6" height="35.6" rx="2" fill="none" stroke="#FAF6EE" stroke-width="1.1" opacity=".72"/>
@@ -691,16 +739,85 @@ svg use { pointer-events: none; }
         <path d="M20 4v4.6h-4.6"/>
       </g>
     </symbol>
+
+    <!-- Crystal-Ball Oracle: gradients -->
+    <radialGradient id="g-oracle-ball" cx="42%" cy="36%" r="66%">
+      <stop offset="0%" stop-color="#FFF6DC"/>
+      <stop offset="42%" stop-color="#F2C66A"/>
+      <stop offset="78%" stop-color="#C98A2E"/>
+      <stop offset="100%" stop-color="#8C5A1D"/>
+    </radialGradient>
+    <radialGradient id="g-oracle-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F6D58C" stop-opacity=".85"/>
+      <stop offset="55%" stop-color="#F0C36C" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#F0C36C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g-oracle-robe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9A4230"/>
+      <stop offset="100%" stop-color="#6E2A1F"/>
+    </linearGradient>
+    <radialGradient id="g-oracle-skin" cx="45%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#F3D6B4"/>
+      <stop offset="100%" stop-color="#DDB58C"/>
+    </radialGradient>
+
+    <!-- Crystal-Ball Oracle: Grandma gazing into the glass -->
+    <symbol id="sv-oracle" viewBox="0 0 320 340">
+      <circle cx="160" cy="246" r="136" fill="url(#g-oracle-halo)"/>
+      <ellipse cx="160" cy="314" rx="138" ry="18" fill="#EADCC4"/>
+      <path d="M22,314 a138,18 0 0 0 276,0 v10 a138,20 0 0 1 -276,0 z" fill="#DCC9AA"/>
+      <path d="M56,308 C58,258 88,232 124,220 L196,220 C232,232 262,258 264,308 Z" fill="url(#g-oracle-robe)"/>
+      <path d="M122,222 C138,246 150,260 160,268 C170,260 182,246 198,222 L186,214 C174,232 166,242 160,248 C154,242 146,232 134,214 Z" fill="#F3E7CF" opacity=".92"/>
+      <g fill="#D9B45E" opacity=".8">
+        <circle cx="96" cy="266" r="2.4"/><circle cx="86" cy="284" r="2.4"/>
+        <circle cx="224" cy="266" r="2.4"/><circle cx="234" cy="284" r="2.4"/>
+      </g>
+      <path d="M143,190 L143,214 Q160,226 177,214 L177,190 Z" fill="#DDB58C"/>
+      <circle cx="160" cy="66" r="22" fill="#D9D0BE" stroke="#B7AB95" stroke-width="2"/>
+      <path d="M100,150 C98,102 122,74 160,74 C198,74 222,102 220,150 C214,126 200,114 186,108 C172,103 148,103 134,108 C120,114 106,126 100,150 Z" fill="#DDD4C2" stroke="#B7AB95" stroke-width="2"/>
+      <line x1="132" y1="60" x2="184" y2="72" stroke="#8B3A2B" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="187" cy="73" r="4" fill="#C99A3E"/>
+      <ellipse cx="101" cy="156" rx="7" ry="10" fill="#E2BC94"/>
+      <ellipse cx="219" cy="156" rx="7" ry="10" fill="#E2BC94"/>
+      <path d="M104,146 C104,108 128,90 160,90 C192,90 216,108 216,146 C216,180 192,202 160,202 C128,202 104,180 104,146 Z" fill="url(#g-oracle-skin)" stroke="#C79A70" stroke-width="2"/>
+      <path d="M126,138 q14,-7 28,-1" fill="none" stroke="#8A7B66" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M166,137 q14,-6 28,1" fill="none" stroke="#8A7B66" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M126,153 q12,-9 24,0" fill="none" stroke="#1E1B18" stroke-width="3" stroke-linecap="round"/>
+      <path d="M170,153 q12,-9 24,0" fill="none" stroke="#1E1B18" stroke-width="3" stroke-linecap="round"/>
+      <path d="M114,148 l-6,-3 M115,156 l-6,2" stroke="#C79A70" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M206,148 l6,-3 M205,156 l6,2" stroke="#C79A70" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="128" cy="172" r="8" fill="#E59C7B" opacity=".42"/>
+      <circle cx="192" cy="172" r="8" fill="#E59C7B" opacity=".42"/>
+      <path d="M160,155 q4,10 -3,15" fill="none" stroke="#C79A70" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M141,181 q18,13 37,-2" fill="none" stroke="#7C3324" stroke-width="3" stroke-linecap="round"/>
+      <path d="M151,193 q9,3 18,0" fill="none" stroke="#C79A70" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+      <path d="M160,109 l3.5,4.5 -3.5,4.5 -3.5,-4.5 z" fill="#C99A3E" opacity=".85"/>
+      <circle cx="160" cy="250" r="50" fill="url(#g-oracle-ball)" stroke="#A9782E" stroke-width="2.5"/>
+      <ellipse cx="143" cy="226" rx="19" ry="10" transform="rotate(-32 143 226)" fill="#FFF9E8" opacity=".75"/>
+      <circle cx="182" cy="274" r="4.5" fill="#FFF3D0" opacity=".55"/>
+      <path d="M134,254 C143,241 156,248 160,259 C164,270 178,270 186,259" fill="none" stroke="#FFF6DC" stroke-width="2.4" opacity=".55" stroke-linecap="round"/>
+      <g fill="#FFF6DC">
+        <path d="M118,216 l2.2,5.2 5.2,2.2 -5.2,2.2 -2.2,5.2 -2.2,-5.2 -5.2,-2.2 5.2,-2.2 z" opacity=".95"/>
+        <path d="M204,222 l1.8,4.2 4.2,1.8 -4.2,1.8 -1.8,4.2 -1.8,-4.2 -4.2,-1.8 4.2,-1.8 z" opacity=".85"/>
+        <path d="M196,286 l1.5,3.5 3.5,1.5 -3.5,1.5 -1.5,3.5 -1.5,-3.5 -3.5,-1.5 3.5,-1.5 z" opacity=".8"/>
+      </g>
+      <path d="M78,262 C74,248 86,238 100,242 C112,246 116,258 112,270 C106,282 88,282 80,276 Z" fill="url(#g-oracle-skin)" stroke="#C79A70" stroke-width="2"/>
+      <path d="M86,256 q10,-6 20,-2 M84,264 q12,-4 24,0" fill="none" stroke="#C79A70" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M242,262 C246,248 234,238 220,242 C208,246 204,258 208,270 C214,282 232,282 240,276 Z" fill="url(#g-oracle-skin)" stroke="#C79A70" stroke-width="2"/>
+      <path d="M234,256 q-10,-6 -20,-2 M236,264 q-12,-4 -24,0" fill="none" stroke="#C79A70" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M130,298 q30,15 60,0 l-6,12 q-24,8 -48,0 z" fill="#8B3A2B"/>
+      <rect x="142" y="300" width="36" height="5" rx="2.5" fill="#A34A36"/>
+    </symbol>
   </defs>
 </svg>
 
 <div class="app onboarding" id="app">
   <header class="masthead">
-    <button class="brand" type="button" data-action="go-tab" data-tab="chart" aria-label="K-Saju home">
+    <button class="brand" type="button" data-action="go-tab" data-tab="chart" aria-label="Four Pillars home">
       <span class="seal" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#s-seal"/></svg></span>
       <span class="brand-text">
-        <span class="brand-name">K-SAJU</span>
-        <span class="brand-sub">Korean Four Pillars</span>
+        <span class="brand-name">FOUR PILLARS</span>
+        <span class="brand-sub">Eastern Birth Chart &amp; Five Elements</span>
       </span>
     </button>
     <button class="pro-pill" id="pro-pill" type="button" data-action="open-upgrade"></button>
@@ -710,9 +827,9 @@ svg use { pointer-events: none; }
     <!-- ============ Birth / onboarding ============ -->
     <section class="view active" id="view-birth" aria-labelledby="birth-title">
       <div class="intro" id="intro-block">
-        <div class="kicker"><span class="line"></span><span class="eyebrow">Korean Four Pillars · 사주팔자</span></div>
+        <div class="kicker"><span class="line"></span><span class="eyebrow">Eastern Birth Chart · Five Elements</span></div>
         <h1 id="birth-title">Read your<br><em>Four Pillars</em><br>like an old letter.</h1>
-        <p>K-Saju turns your birth date and hour into the classical Korean chart — Day Master, Five Elements and the year ahead — written in plain, careful English.</p>
+        <p>Four Pillars turns your birth date and hour into the classical chart — Day Master, Five Elements and the year ahead — written in plain, careful English.</p>
         <div class="intro-meta">
           <div><b class="han">四柱</b><span>Four Pillars</span></div>
           <div><b class="han">五行</b><span>Five Elements</span></div>
@@ -730,7 +847,7 @@ svg use { pointer-events: none; }
         </div>
 
         <div class="field" id="birth-time-wrap">
-          <label for="birth-time">Time of birth <span class="label-opt">optional · Korean Standard Time</span></label>
+          <label for="birth-time">Time of birth <span class="label-opt">optional · UTC+9 standard time</span></label>
           <input class="input" id="birth-time" name="time" type="time" step="60">
         </div>
 
@@ -738,7 +855,47 @@ svg use { pointer-events: none; }
           <span class="t-label">I don’t know my birth time</span>
           <span class="switch"><input type="checkbox" id="birth-notime"><i></i></span>
         </label>
-        <p class="field-hint">Without a birth time, K-Saju reads your three solar pillars — day, month and year — and leaves the hour pillar open.</p>
+        <p class="field-hint">Without a birth time, Four Pillars reads your three solar pillars — day, month and year — and leaves the hour pillar open.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="birth-mbti">MBTI <span class="label-opt">optional</span></label>
+            <div class="select-wrap">
+              <select class="input" id="birth-mbti" name="mbti">
+                <option value="">Not sure</option>
+                <option value="INTJ">INTJ</option>
+                <option value="INTP">INTP</option>
+                <option value="ENTJ">ENTJ</option>
+                <option value="ENTP">ENTP</option>
+                <option value="INFJ">INFJ</option>
+                <option value="INFP">INFP</option>
+                <option value="ENFJ">ENFJ</option>
+                <option value="ENFP">ENFP</option>
+                <option value="ISTJ">ISTJ</option>
+                <option value="ISFJ">ISFJ</option>
+                <option value="ESTJ">ESTJ</option>
+                <option value="ESFJ">ESFJ</option>
+                <option value="ISTP">ISTP</option>
+                <option value="ISFP">ISFP</option>
+                <option value="ESTP">ESTP</option>
+                <option value="ESFP">ESFP</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="birth-blood">Blood type <span class="label-opt">optional</span></label>
+            <div class="select-wrap">
+              <select class="input" id="birth-blood" name="blood">
+                <option value="">Not sure</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="O">O</option>
+                <option value="AB">AB</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <p class="field-hint">Optional — Grandma reads your MBTI and blood type beside your chart in her crystal-ball reading.</p>
 
         <p class="form-error" id="birth-error" role="alert" hidden></p>
 
@@ -764,10 +921,10 @@ svg use { pointer-events: none; }
     <section class="view" id="view-match" aria-label="Compatibility"></section>
 
     <!-- ============ About ============ -->
-    <section class="view" id="view-about" aria-label="About K-Saju"></section>
+    <section class="view" id="view-about" aria-label="About Four Pillars"></section>
   </main>
 
-  <button id="ad-banner" type="button" data-action="open-upgrade" aria-label="Unlock the full four-pillar reading and compatibility with K-Saju Pro for five dollars">
+  <button id="ad-banner" type="button" data-action="open-upgrade" aria-label="Unlock the full four-pillar reading and compatibility with Four Pillars Pro for five dollars">
     <span class="ad-seal" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#s-seal"/></svg></span>
     <span class="ad-text"><b>Unlock Full 4-Pillar Reading</b> &amp; Compatibility</span>
     <span class="ad-price">$5 · One-Time</span>
@@ -779,6 +936,18 @@ svg use { pointer-events: none; }
     <button class="tab" id="tab-match" role="tab" type="button" data-action="go-tab" data-tab="match" aria-label="Match"></button>
     <button class="tab" id="tab-about" role="tab" type="button" data-action="go-tab" data-tab="about" aria-label="About"></button>
   </nav>
+
+  <div class="oracle-overlay" id="oracle-overlay" hidden role="button" tabindex="0" aria-label="Grandma is gazing into the crystal ball — tap to skip">
+    <div class="oracle-stage">
+      <div class="oracle-halo" aria-hidden="true"></div>
+      <div class="oracle-art-wrap">
+        <svg class="oracle-art" viewBox="0 0 320 340" aria-hidden="true"><use href="#sv-oracle"/></svg>
+        <div class="oracle-shimmer" aria-hidden="true"></div>
+      </div>
+      <p class="oracle-whisper">Come closer, dear… let me look into the glass.</p>
+      <p class="oracle-sub">Grandma is reading the crystal · tap to skip</p>
+    </div>
+  </div>
 
   <div class="scrim" id="scrim" data-action="close-sheet"></div>
   <div class="sheet" id="sheet-upgrade" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
@@ -792,43 +961,43 @@ svg use { pointer-events: none; }
 
 <noscript>
   <div style="padding:24px;font-family:Georgia,serif;max-width:480px;margin:0 auto;background:#FAF6EE;color:#1E1B18">
-    K-Saju needs JavaScript to calculate your Four Pillars on this device. Please enable JavaScript and reload.
+    Four Pillars needs JavaScript to calculate your Four Pillars on this device. Please enable JavaScript and reload.
   </div>
 </noscript>
 
 
 <script>
 /* ============================================================
-   K-SAJU — Configuration (set these once the Gumroad product exists)
+   FOUR PILLARS — Configuration (set these once the Gumroad product exists)
    ============================================================ */
 var GUMROAD_PRODUCT_ID = 'O_1taMA3Rn4i8IsIaKlwnw==';
-var GUMROAD_PRODUCT_URL = 'https://tndyd1749.gumroad.com/l/k-saju-pro';
+var GUMROAD_PRODUCT_URL = 'https://tndyd1749.gumroad.com/l/four-pillars-pro';
 var ENABLE_DEMO_PRO = false;
 
 /* ============================================================
-   K-SAJU — Reference data
+   FOUR PILLARS — Reference data
    ============================================================ */
 
 var ELEMENTS = [
-  { key: 'wood',  en: 'Wood',  han: '木', ko: '목', color: '#55684A', emblem: 'el-wood',
+  { key: 'wood',  en: 'Wood',  han: '木', color: '#55684A', emblem: 'el-wood',
     missingTip: 'Bring in Wood: mornings outdoors, a living plant on your desk, slow stretching, leafy greens — and one long project you tend a little each week.',
     excessTip: "Wood is running high — too many plans growing at once. Prune one commitment, and borrow Metal's structure: lists, deadlines, clean edges." },
-  { key: 'fire',  en: 'Fire',  han: '火', ko: '화', color: '#A2412E', emblem: 'el-fire',
+  { key: 'fire',  en: 'Fire',  han: '火', color: '#A2412E', emblem: 'el-fire',
     missingTip: "Bring in Fire: daily sunlight, warm conversation, creative play you don't have to be good at, and something you make visible to others.",
     excessTip: 'Fire is running hot. Cool it with Water: more sleep, time near water, a quiet ten minutes before bed, fewer tabs open at once.' },
-  { key: 'earth', en: 'Earth', han: '土', ko: '토', color: '#9A7A48', emblem: 'el-earth',
+  { key: 'earth', en: 'Earth', han: '土', color: '#9A7A48', emblem: 'el-earth',
     missingTip: 'Bring in Earth: regular meals and bedtimes, slow walks, cooking from scratch, a steady weekly rhythm and a place that feels like yours.',
     excessTip: 'Earth is running heavy — life can feel slow and weighty. Move a little every day, and borrow Fire: morning sun, good company, play for its own sake.' },
-  { key: 'metal', en: 'Metal', han: '金', ko: '금', color: '#6E6B64', emblem: 'el-metal',
+  { key: 'metal', en: 'Metal', han: '金', color: '#6E6B64', emblem: 'el-metal',
     missingTip: 'Bring in Metal: declutter one surface, keep crisp boundaries, breathe slowly and deliberately, leave white space in your week — and finish what you start.',
     excessTip: "Metal is running sharp — judgment and self-criticism creep in. Soften with Fire: laughter with friends, warmth over precision, a craft you do only for pleasure." },
-  { key: 'water', en: 'Water', han: '水', ko: '수', color: '#3E5A6B', emblem: 'el-water',
+  { key: 'water', en: 'Water', han: '水', color: '#3E5A6B', emblem: 'el-water',
     missingTip: 'Bring in Water: deeper sleep, long showers or swims, a journal by the bed, stillness — and permission to do nothing for an evening.',
     excessTip: 'Water is running high. Give it a shore: Earth routines, fixed times, a few firm commitments, and time with steady, grounded people.' }
 ];
 
 var STEMS = [
-  { han: '甲', ko: '갑', rom: 'Jia', pinyin: 'Jiǎ', pol: 'Yang', el: 0, arch: 'The Tall Cedar',
+  { han: '甲', rom: 'Jia', pinyin: 'Jiǎ', pol: 'Yang', el: 0, arch: 'The Tall Cedar',
     tag: 'Straight-backed, far-sighted, and built to keep growing.',
     strengths: [
       'Quiet, dependable leadership — people take root around you',
@@ -849,7 +1018,7 @@ var STEMS = [
       health: 'Fire draws your energy outward; the mind runs hot and sleep thins. Guard evenings for Water: earlier lights-out, fewer screens, slower breathing. Your joints and eyes appreciate movement that is gentle and daily rather than heroic.'
     }
   },
-  { han: '乙', ko: '을', rom: 'Yi', pinyin: 'Yǐ', pol: 'Yin', el: 0, arch: 'The Wisteria Vine',
+  { han: '乙', rom: 'Yi', pinyin: 'Yǐ', pol: 'Yin', el: 0, arch: 'The Wisteria Vine',
     tag: 'Supple, intuitive, and quietly impossible to keep down.',
     strengths: [
       'Grace under constraint — you find the gap in every wall',
@@ -870,7 +1039,7 @@ var STEMS = [
       health: 'Your digestion and nerves mirror each other this year — irregular meals show up as anxious nights. Anchor yourself with three steady meals, time near trees and a weekly screen-free evening. Stretch the shoulders and neck where tension collects.'
     }
   },
-  { han: '丙', ko: '병', rom: 'Bing', pinyin: 'Bǐng', pol: 'Yang', el: 1, arch: 'The Noon Sun',
+  { han: '丙', rom: 'Bing', pinyin: 'Bǐng', pol: 'Yang', el: 1, arch: 'The Noon Sun',
     tag: 'Radiant, candid, and incapable of doing things by halves.',
     strengths: [
       'Instant warmth — you make people feel included and seen',
@@ -891,7 +1060,7 @@ var STEMS = [
       health: 'Too much Fire tends to show in sleep, skin and a racing heart — this is the year for cooling practices. Swim or walk by water, eat more greens, and keep caffeine before noon. A firm evening cut-off helps you far more than another burst of effort.'
     }
   },
-  { han: '丁', ko: '정', rom: 'Ding', pinyin: 'Dīng', pol: 'Yin', el: 1, arch: 'The Lantern',
+  { han: '丁', rom: 'Ding', pinyin: 'Dīng', pol: 'Yin', el: 1, arch: 'The Lantern',
     tag: 'Warm, perceptive, and steady enough to be trusted with someone’s dark.',
     strengths: [
       'Quiet insight — you notice what people are almost saying',
@@ -912,7 +1081,7 @@ var STEMS = [
       health: 'Your heart and sleep are sensitive to strain; this year rewards gentleness. Keep an evening wind-down, share your burdens with one trusted person, and notice when you are fizzling and pushing harder anyway. Eat warm, regular meals; cold, irregular days dim you fastest.'
     }
   },
-  { han: '戊', ko: '무', rom: 'Wu', pinyin: 'Wù', pol: 'Yang', el: 2, arch: 'The Mountain',
+  { han: '戊', rom: 'Wu', pinyin: 'Wù', pol: 'Yang', el: 2, arch: 'The Mountain',
     tag: 'Grounded, unshakable, and the person everyone stands on.',
     strengths: [
       'Reliability that others build plans around',
@@ -933,7 +1102,7 @@ var STEMS = [
       health: 'Earth-heavy years show in digestion, weight and slow heaviness — move a little every day, and let the Fire of spring and summer warm you. Your tendency is to push through; the year rewards scheduled rest as seriously as work. Guard the knees and lower back.'
     }
   },
-  { han: '己', ko: '기', rom: 'Ji', pinyin: 'Jǐ', pol: 'Yin', el: 2, arch: 'The Garden',
+  { han: '己', rom: 'Ji', pinyin: 'Jǐ', pol: 'Yin', el: 2, arch: 'The Garden',
     tag: 'Cultivating, adaptable, and generous with what you grow.',
     strengths: [
       'A talent for making things and people flourish — patience as a craft',
@@ -954,7 +1123,7 @@ var STEMS = [
       health: 'Your element governs the stomach and the habit of worry; meals at regular hours and a real bedtime do more for you than any supplement. Move lightly after eating, spend time with your hands in something growing, and keep one worry on paper instead of in your head.'
     }
   },
-  { han: '庚', ko: '경', rom: 'Geng', pinyin: 'Gēng', pol: 'Yang', el: 3, arch: 'The Forged Blade',
+  { han: '庚', rom: 'Geng', pinyin: 'Gēng', pol: 'Yang', el: 3, arch: 'The Forged Blade',
     tag: 'Decisive, principled, and made to cut through pretense.',
     strengths: [
       'Courage to decide and take responsibility for it',
@@ -975,7 +1144,7 @@ var STEMS = [
       health: 'Metal years can tighten lungs and shoulders — breathe deliberately, stretch the chest, and do not mistake cold discipline for health. Take the vacation early in the year. Sleep is where your edge is restored, so protect it like a deadline.'
     }
   },
-  { han: '辛', ko: '신', rom: 'Xin', pinyin: 'Xīn', pol: 'Yin', el: 3, arch: 'The Fine Jewel',
+  { han: '辛', rom: 'Xin', pinyin: 'Xīn', pol: 'Yin', el: 3, arch: 'The Fine Jewel',
     tag: 'Refined, exacting, and quietly magnetic.',
     strengths: [
       'Exquisite taste — you notice what almost no one else catches',
@@ -996,7 +1165,7 @@ var STEMS = [
       health: 'Seven Killings years can run on adrenaline; make rest a discipline, not a reward. Your throat, skin and breath respond to warmth and routine. Cut caffeine after noon, keep a steady bedtime, and book the check-up you have been postponing.'
     }
   },
-  { han: '壬', ko: '임', rom: 'Ren', pinyin: 'Rén', pol: 'Yang', el: 4, arch: 'The Great Ocean',
+  { han: '壬', rom: 'Ren', pinyin: 'Rén', pol: 'Yang', el: 4, arch: 'The Great Ocean',
     tag: 'Expansive, resourceful, and drawn toward the horizon.',
     strengths: [
       'Big-picture vision — you see the whole current, not only the wave',
@@ -1017,7 +1186,7 @@ var STEMS = [
       health: 'Water carries everything — including stress in the kidneys and sleep. Guard sleep, drink at your own pace (not too much at night), keep the lower back warm, and do not let the year’s harvest become a reason to skip rest. Movement with rhythm suits you: swimming, rowing, long walks.'
     }
   },
-  { han: '癸', ko: '계', rom: 'Gui', pinyin: 'Guǐ', pol: 'Yin', el: 4, arch: 'The Spring Rain',
+  { han: '癸', rom: 'Gui', pinyin: 'Guǐ', pol: 'Yin', el: 4, arch: 'The Spring Rain',
     tag: 'Subtle, fertile, and quietly nourishing to everything nearby.',
     strengths: [
       'Intuitive sensitivity that notices what a room needs before it speaks',
@@ -1041,18 +1210,18 @@ var STEMS = [
 ];
 
 var BRANCHES = [
-  { han: '子', ko: '자', rom: 'Zi', animal: 'Rat',     el: 4, hid: 9 },
-  { han: '丑', ko: '축', rom: 'Chou', animal: 'Ox',    el: 2, hid: 5 },
-  { han: '寅', ko: '인', rom: 'Yin', animal: 'Tiger',  el: 0, hid: 0 },
-  { han: '卯', ko: '묘', rom: 'Mao', animal: 'Rabbit', el: 0, hid: 1 },
-  { han: '辰', ko: '진', rom: 'Chen', animal: 'Dragon', el: 2, hid: 4 },
-  { han: '巳', ko: '사', rom: 'Si', animal: 'Snake',   el: 1, hid: 2 },
-  { han: '午', ko: '오', rom: 'Wu', animal: 'Horse',   el: 1, hid: 3 },
-  { han: '未', ko: '미', rom: 'Wei', animal: 'Goat',   el: 2, hid: 5 },
-  { han: '申', ko: '신', rom: 'Shen', animal: 'Monkey', el: 3, hid: 6 },
-  { han: '酉', ko: '유', rom: 'You', animal: 'Rooster', el: 3, hid: 7 },
-  { han: '戌', ko: '술', rom: 'Xu', animal: 'Dog',     el: 2, hid: 4 },
-  { han: '亥', ko: '해', rom: 'Hai', animal: 'Pig',    el: 4, hid: 8 }
+  { han: '子', rom: 'Zi', animal: 'Rat',     el: 4, hid: 9 },
+  { han: '丑', rom: 'Chou', animal: 'Ox',    el: 2, hid: 5 },
+  { han: '寅', rom: 'Yin', animal: 'Tiger',  el: 0, hid: 0 },
+  { han: '卯', rom: 'Mao', animal: 'Rabbit', el: 0, hid: 1 },
+  { han: '辰', rom: 'Chen', animal: 'Dragon', el: 2, hid: 4 },
+  { han: '巳', rom: 'Si', animal: 'Snake',   el: 1, hid: 2 },
+  { han: '午', rom: 'Wu', animal: 'Horse',   el: 1, hid: 3 },
+  { han: '未', rom: 'Wei', animal: 'Goat',   el: 2, hid: 5 },
+  { han: '申', rom: 'Shen', animal: 'Monkey', el: 3, hid: 6 },
+  { han: '酉', rom: 'You', animal: 'Rooster', el: 3, hid: 7 },
+  { han: '戌', rom: 'Xu', animal: 'Dog',     el: 2, hid: 4 },
+  { han: '亥', rom: 'Hai', animal: 'Pig',    el: 4, hid: 8 }
 ];
 
 var TEN_GODS = {
@@ -1084,7 +1253,6 @@ var YEAR_2027 = {
   hanStem: '丁',
   hanBranch: '未',
   rom: 'Ding-Wei',
-  ko: '정미년',
   name: 'Yin Fire Goat',
   elementLine: 'Yin Fire above · Earth below',
   intro: '2027 is Ding-Wei (丁未), the Yin Fire Goat — the last ember of the Fire cycle resting in the Goat’s quiet earth. Fire gives the year its warmth and visibility; Earth gives that warmth somewhere to settle. It is a year for finishing what the last two years lit, and for turning notice into something you can hold.'
@@ -1094,35 +1262,35 @@ var MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July
 
 /* Solar-term months for the year pillar cycle, starting at Li Chun (寅 month). */
 var MONTH_TERMS = [
-  { target: 315, month: 2,  off: 0, ko: '입춘', en: 'Li Chun',    label: 'Start of Spring',  branch: 2 },
-  { target: 345, month: 3,  off: 0, ko: '경칩', en: 'Jing Zhe',   label: 'Awakening Insects', branch: 3 },
-  { target: 15,  month: 4,  off: 0, ko: '청명', en: 'Qing Ming',  label: 'Clear and Bright',  branch: 4 },
-  { target: 45,  month: 5,  off: 0, ko: '입하', en: 'Li Xia',     label: 'Start of Summer',   branch: 5 },
-  { target: 75,  month: 6,  off: 0, ko: '망종', en: 'Mang Zhong', label: 'Grain in Ear',      branch: 6 },
-  { target: 105, month: 7,  off: 0, ko: '소서', en: 'Xiao Shu',   label: 'Minor Heat',        branch: 7 },
-  { target: 135, month: 8,  off: 0, ko: '입추', en: 'Li Qiu',     label: 'Start of Autumn',   branch: 8 },
-  { target: 165, month: 9,  off: 0, ko: '백로', en: 'Bai Lu',     label: 'White Dew',         branch: 9 },
-  { target: 195, month: 10, off: 0, ko: '한로', en: 'Han Lu',     label: 'Cold Dew',          branch: 10 },
-  { target: 225, month: 11, off: 0, ko: '입동', en: 'Li Dong',    label: 'Start of Winter',   branch: 11 },
-  { target: 255, month: 12, off: 0, ko: '대설', en: 'Da Xue',     label: 'Major Snow',        branch: 0 },
-  { target: 285, month: 1,  off: 1, ko: '소한', en: 'Xiao Han',   label: 'Minor Cold',        branch: 1 }
+  { target: 315, month: 2,  off: 0, en: 'Li Chun',    label: 'Start of Spring',  branch: 2 },
+  { target: 345, month: 3,  off: 0, en: 'Jing Zhe',   label: 'Awakening Insects', branch: 3 },
+  { target: 15,  month: 4,  off: 0, en: 'Qing Ming',  label: 'Clear and Bright',  branch: 4 },
+  { target: 45,  month: 5,  off: 0, en: 'Li Xia',     label: 'Start of Summer',   branch: 5 },
+  { target: 75,  month: 6,  off: 0, en: 'Mang Zhong', label: 'Grain in Ear',      branch: 6 },
+  { target: 105, month: 7,  off: 0, en: 'Xiao Shu',   label: 'Minor Heat',        branch: 7 },
+  { target: 135, month: 8,  off: 0, en: 'Li Qiu',     label: 'Start of Autumn',   branch: 8 },
+  { target: 165, month: 9,  off: 0, en: 'Bai Lu',     label: 'White Dew',         branch: 9 },
+  { target: 195, month: 10, off: 0, en: 'Han Lu',     label: 'Cold Dew',          branch: 10 },
+  { target: 225, month: 11, off: 0, en: 'Li Dong',    label: 'Start of Winter',   branch: 11 },
+  { target: 255, month: 12, off: 0, en: 'Da Xue',     label: 'Major Snow',        branch: 0 },
+  { target: 285, month: 1,  off: 1, en: 'Xiao Han',   label: 'Minor Cold',        branch: 1 }
 ];
 
 var PILLAR_LABELS = [
-  { key: 'year',  en: 'Year',  ko: '년주', han: '年柱' },
-  { key: 'month', en: 'Month', ko: '월주', han: '月柱' },
-  { key: 'day',   en: 'Day',   ko: '일주', han: '日柱' },
-  { key: 'hour',  en: 'Hour',  ko: '시주', han: '時柱' }
+  { key: 'year',  en: 'Year', han: '年柱' },
+  { key: 'month', en: 'Month', han: '月柱' },
+  { key: 'day',   en: 'Day', han: '日柱' },
+  { key: 'hour',  en: 'Hour', han: '時柱' }
 ];
 
 
 /* ============================================================
-   K-SAJU — Calculation Engine (100% client-side, no dependencies)
+   FOUR PILLARS — Calculation Engine (100% client-side, no dependencies)
    - Year pillar: solar-year boundary at Li Chun (315° solar longitude)
    - Month pillar: 12 solar-term boundaries + Five Tigers rule
    - Day pillar: Julian Day Number anchored to 2000-01-01 = 戊午
    - Hour pillar: 2-hour branches + Five Rats rule
-   All boundary times are computed in Korean Standard Time (UTC+9).
+   All boundary times are computed in UTC+9 standard time.
    ============================================================ */
 
 function mod(n, m) { return ((n % m) + m) % m; }
@@ -1193,7 +1361,7 @@ function termKST(civilYear, month, targetLong) {
   return findSolarTermJD(civilYear, month, targetLong) + 9 / 24;
 }
 
-/* 13 month-start boundaries (KST) for the Saju year sy: 寅月 … 丑月 + next 立春. */
+/* 13 month-start boundaries (KST) for the solar year sy: 寅月 … 丑月 + next 立春. */
 function monthStartsKST(sy) {
   var arr = [];
   for (var i = 0; i < MONTH_TERMS.length; i++) {
@@ -1392,7 +1560,7 @@ function year2027For(chart) {
 }
 
 /* ============================================================
-   Compatibility (궁합) engine
+   Compatibility engine
    ============================================================ */
 var LIUHE_PAIRS = [[0, 1], [2, 11], [3, 10], [4, 9], [5, 8], [6, 7]];
 var LIUCHONG_PAIRS = [[0, 6], [1, 7], [2, 8], [3, 9], [4, 10], [5, 11]];
@@ -1583,12 +1751,15 @@ function computeMatch(A, B) {
 
 
 /* ============================================================
-   K-SAJU — App shell: state, rendering & interactions
+   FOUR PILLARS — App shell: state, rendering & interactions
    ============================================================ */
-var STORAGE_KEY = 'ksaju.v1';
+var STORAGE_KEY = 'fourpillars.v1';
 var bannerRef = null;
 var sheetMsg = { text: '', type: '' };
 var toastTimer = null;
+var oracleDelayMs = 1200;
+var oracleTimer = null;
+var oraclePending = null;
 
 function $(id) { return document.getElementById(id); }
 function esc(s) {
@@ -1626,7 +1797,7 @@ function isPro() { return !!(state.license && state.license.key); }
 function fmtLongDate(y, m, d) { return d + ' ' + MONTH_NAMES[m - 1] + ' ' + y; }
 function fmtClock(hh, mm) { return pad2(hh) + ':' + pad2(mm); }
 function birthHeadline(ch) {
-  return fmtLongDate(ch.input.y, ch.input.m, ch.input.d) + (ch.input.hasTime ? ' · ' + fmtClock(ch.input.hh, ch.input.mm) + ' KST' : ' · time unknown');
+  return fmtLongDate(ch.input.y, ch.input.m, ch.input.d) + (ch.input.hasTime ? ' · ' + fmtClock(ch.input.hh, ch.input.mm) + ' UTC+9' : ' · time unknown');
 }
 function yearPillarName(sy) {
   var idx = mod(sy - 4, 60);
@@ -1642,14 +1813,16 @@ function renderBirthView() {
   $('intro-block').hidden = editing;
   $('birth-form-title').textContent = editing ? 'Your birth details' : 'Begin with your birth';
   $('birth-form-lede').textContent = editing
-    ? 'Update your date or time — your chart, elements and 2027 reading refresh at once.'
-    : 'Your chart is calculated on this device. Nothing is uploaded.';
+    ? 'Update your date, time, MBTI or blood type — your chart, oracle reading and 2027 reading refresh at once.'
+    : 'Your chart and Grandma’s crystal-ball reading are calculated on this device. Nothing is uploaded.';
   $('birth-submit').textContent = editing ? 'Update my chart' : 'Reveal my chart';
   $('birth-cancel').hidden = !editing;
   var b = state.birth || {};
   $('birth-date').value = b.date || '';
   $('birth-time').value = b.time || '';
   $('birth-notime').checked = editing ? !b.time : false;
+  if ($('birth-mbti')) $('birth-mbti').value = b.mbti || '';
+  if ($('birth-blood')) $('birth-blood').value = b.blood || '';
   $('birth-error').hidden = true;
   syncBirthTimeField();
 }
@@ -1674,20 +1847,30 @@ function handleBirthSubmit() {
   var date = $('birth-date').value;
   var notime = $('birth-notime').checked;
   var time = notime ? null : ($('birth-time').value || null);
+  var mbti = $('birth-mbti') ? $('birth-mbti').value : '';
+  var blood = $('birth-blood') ? $('birth-blood').value : '';
   if (!date) { showBirthError('Please enter your date of birth.'); return; }
   var ch = parseChart(date, time);
   if (!ch) { showBirthError('Please check the date and time — that doesn’t look like a real date.'); return; }
   var wasEditing = !!state.birth;
-  state.birth = { date: date, time: time, hasTime: !!time };
+  state.birth = { date: date, time: time, hasTime: !!time, mbti: mbti, blood: blood };
   state.tab = 'chart';
   if (state.match) {
     /* keep the second chart unless it no longer parses */
     if (!parseChart(state.match.date, state.match.time)) state.match = null;
   }
   saveState();
-  renderAll();
-  scrollTop();
-  toast(wasEditing ? 'Chart updated' : 'Your chart is ready');
+  if (wasEditing) {
+    renderAll();
+    scrollTop();
+    toast('Chart updated');
+  } else {
+    playOracleReveal(function () {
+      renderAll();
+      scrollTop();
+      toast('The glass has spoken');
+    });
+  }
 }
 
 /* ============================================================
@@ -1703,7 +1886,7 @@ function strengthSentence(ch) {
 function pillarHTML(ch, key, locked) {
   var lab = null;
   for (var i = 0; i < PILLAR_LABELS.length; i++) if (PILLAR_LABELS[i].key === key) lab = PILLAR_LABELS[i];
-  var head = '<div class="p-label">' + lab.en + '<b>' + lab.ko + '</b></div>';
+  var head = '<div class="p-label">' + lab.en + '<b>' + lab.han + '</b></div>';
   var pv = makePillarView(ch, key);
   if (!pv) {
     return '<div class="pillar">' + head + '<div class="pillar-hour-empty">Hour<br>unknown</div></div>';
@@ -1711,7 +1894,7 @@ function pillarHTML(ch, key, locked) {
   var s = pv.stem, b = pv.branch;
   var se = ELEMENTS[s.el], be = ELEMENTS[b.el];
   var stemTG = (key === 'day')
-    ? '<div class="p-tg is-self"><b>Day Master</b><span>Self · 일간</span></div>'
+    ? '<div class="p-tg is-self"><b>Day Master</b><span>Self</span></div>'
     : '<div class="p-tg"><b>' + pv.stemTenGod.han + '</b><span>' + pv.stemTenGod.en + '</span></div>';
   var inner =
     '<div class="p-char">' + s.han + '</div>' +
@@ -1815,6 +1998,171 @@ function elementsCardHTML(ch) {
     '</section>';
 }
 
+/* ============================================================
+   Grandma's Crystal-Ball Oracle — MBTI + Blood Type reading
+   ============================================================ */
+var MBTI_TYPES = {
+  INTJ: { name: 'The Quiet Strategist', line: 'You see the whole board three moves out — and tell no one your plan.' },
+  INTP: { name: 'The Curious Tinkerer', line: 'You take every idea apart to see how it ticks, then forget to put it back together.' },
+  ENTJ: { name: 'The Trailblazer', line: 'You see the road, name the destination, and wonder why everyone else is still tying their shoes.' },
+  ENTP: { name: 'The Sparksmith', line: 'You collect arguments like pebbles and skip the same stone across five topics before breakfast.' },
+  INFJ: { name: 'The Lantern Keeper', line: 'You read the room’s unspoken weather and quietly carry an umbrella for someone else.' },
+  INFP: { name: 'The Daydream Cartographer', line: 'You keep a whole kingdom inside and only hand its keys to people you trust.' },
+  ENFJ: { name: 'The Warm Compass', line: 'You warm a room without trying and remember what everyone said they liked.' },
+  ENFP: { name: 'The Firefly Chaser', line: 'You follow whatever glitters with meaning and somehow bring the whole party along.' },
+  ISTJ: { name: 'The Stone Mason', line: 'You keep your word the way a mason keeps a level — by the small, true thing.' },
+  ISFJ: { name: 'The Hearth Keeper', line: 'You notice what people need before they ask, then quietly make sure it is there.' },
+  ESTJ: { name: 'The Head Carpenter', line: 'You like what is solid, scheduled and said plainly — and you get it done.' },
+  ESFJ: { name: 'The Table Setter', line: 'You build belonging the old way: a seat at the table and a second helping.' },
+  ISTP: { name: 'The Cool Hands', line: 'You have cool hands and a quiet eye; you learn by touching and fix what is broken.' },
+  ISFP: { name: 'The Silk Painter', line: 'You feel in colours and notice beauty where others simply walk past.' },
+  ESTP: { name: 'The Dice Thrower', line: 'You would rather try the door than read the sign — and you are usually right about it.' },
+  ESFP: { name: 'The Stage Spark', line: 'You turn an ordinary afternoon into a story people still tell next year.' }
+};
+var MBTI_LETTERS = {
+  E: 'you draw your charge from people, from the hum of a room',
+  I: 'you refill in the quiet, with the door closed and the world on mute',
+  S: 'you trust what your hands can touch and what has already been tested',
+  N: 'you trust what your mind can see long before anyone else can point to it',
+  T: 'you lay the facts on the table like clean knives',
+  F: 'you read the room’s temperature before anyone has spoken a word',
+  J: 'you want the path mapped before you step onto it',
+  P: 'you like a door left open beside the path'
+};
+var MBTI_GROUPS = {
+  NT: 'Your letters are the Analyst pattern — you want the mechanism behind things and you trust your own map.',
+  NF: 'Your letters are the Diplomat pattern — you read for meaning, and you notice who in the room needs shelter.',
+  SJ: 'Your letters are the Sentinel pattern — you steady a room, remember the small details, and keep your word.',
+  SP: 'Your letters are the Explorer pattern — you learn by doing, and you need room to move.'
+};
+var BLOOD_ORACLE = {
+  A: 'Type A — the careful hand: considerate, exact, and far harder on yourself than anyone guesses. You like things done properly, and you will struggle quietly before you admit you need help.',
+  B: 'Type B — the unscripted spark: you follow what interests you, charm the detour, and have no patience for a rule that exists only because it exists.',
+  O: 'Type O — the broad back: straightforward, decisive, steady under weight. You are the one others hand the map to, whether or not you asked for it.',
+  AB: 'Type AB — the double lens: cool reason one moment, warm dream the next. You belong to both camps and owe allegiance to neither.'
+};
+var BLOOD_SYNTH = {
+  A: 'type A blood adds a careful, considerate hand — just don’t let that hand be the first to let you down.',
+  B: 'type B blood keeps a wildcard in your pocket — the detour usually suits you better than the plan.',
+  O: 'type O blood lends you the broad back others lean on — remember you are allowed to ask for help too.',
+  AB: 'type AB blood flips the lens when you least expect it — logic and dream keep swapping seats.'
+};
+var BLOOD_UNKNOWN = {
+  oracle: 'You keep your blood type to yourself — fair enough; the glass reads what it reads, and today it reads your face, not your veins.',
+  synth: 'you did not name your blood type — no matter; the glass sees the whole person anyway.'
+};
+var ELEMENT_ORACLE = [
+  'Green wood. A shoot that bends in the wind and still finds the sun — you grow in spirals, not straight lines, and you are very hard to keep down.',
+  'A flame in the glass. You brighten a room whether you mean to or not; your gift is warmth and visibility, your lesson is not to burn your own wick for anyone’s approval.',
+  'A mountain at rest. You are the ground others lean on — steady, dependable, slower to move than you would like, and the last one standing when the storm has passed.',
+  'A blade of clean metal. Your precision is a kind of care: you cut away what is false, and you are harder on yourself than on anyone else.',
+  'Dark water with a hidden spring. You find the way around every stone — wise, quiet, and at your best when you have an edge to pour yourself into.'
+];
+var ELEMENT_TEMPER = [
+  'Your chart leans Wood — growth, flexibility, a long upward reach — and that stretches your letter-pattern like a young tree: you would rather adapt and keep growing than win a single argument.',
+  'Your chart burns Fire — expression, warmth, visibility — so your letter-pattern works best with an audience or a purpose it can light up.',
+  'Your chart rests on Earth — steadiness, patience, care for what lasts — so your letter-pattern grounds itself in routine and people it can trust.',
+  'Your chart is cut from Metal — clarity, precision, principle — so your letter-pattern sharpens itself against standards of its own making.',
+  'Your chart flows as Water — depth, insight, adaptation — so your letter-pattern moves best when it has a direction and room to roam.'
+];
+var ELEMENT_ALONE = [
+  'Your chart leans Wood — growth, flexibility, a long upward reach; you would rather adapt and keep growing than win a single argument.',
+  'Your chart burns Fire — expression, warmth, visibility; you come alive with an audience or a purpose to light up.',
+  'Your chart rests on Earth — steadiness, patience, care for what lasts; you ground yourself in routine and people you trust.',
+  'Your chart is cut from Metal — clarity, precision, principle; you sharpen yourself against standards of your own making.',
+  'Your chart flows as Water — depth, insight, adaptation; you move best when you have a direction and room to roam.'
+];
+var ELEMENT_CARRY = [
+  'Prune one commitment this week; the tree only grows stronger for the cut.',
+  'Give your warmth to one thing at a time — a fire in every window is just a draft.',
+  'Take one step before you feel ready; the mountain never had to feel ready to move.',
+  'Let one thing be imperfect today; not every edge needs sharpening.',
+  'Give yourself a shore — one fixed hour, one firm promise — and the river will do the rest.'
+];
+var STRENGTH_ORACLE = {
+  Rooted: 'The roots are deep — there is more of you in reserve than people guess.',
+  Balanced: 'The scale is nearly even — you answer the moment instead of forcing it.'
+};
+
+function mbtiGroupOf(m) {
+  if (!m) return null;
+  var k = m.charAt(1) + m.charAt(2);
+  return MBTI_GROUPS[k] ? k : null;
+}
+
+function oracleReadingHTML(ch, pro) {
+  var b = state.birth || {};
+  var mbti = String(b.mbti || '').toUpperCase();
+  var blood = String(b.blood || '').toUpperCase();
+  var s = STEMS[ch.dmStem], e = ELEMENTS[ch.dmElement], prof = s, el = ch.dmElement;
+
+  var t1 = ELEMENT_ORACLE[el] + ' Your Day Master is <b>' + prof.arch + '</b> (<span class="t-han">' + s.han + ' ' + s.rom + '</span>, ' + s.pol + ' ' + e.en + '). ' +
+    (STRENGTH_ORACLE[ch.strengthLabel] || 'The support is light — you read the weather better than you fight it; your power is insight, not push.');
+  if (ch.missing.length) t1 += ' The glass shows a blank space where ' + ELEMENTS[ch.missing[0]].en + ' should be. ' + ELEMENTS[ch.missing[0]].missingTip;
+  if (ch.strong.length) {
+    t1 += ' And ' + ch.strong.map(function (x) { return ELEMENTS[x].en + ' runs strong at ' + ch.elementPct[x] + '%'; }).join(', ') + '.';
+  }
+
+  var t2;
+  if (mbti && MBTI_TYPES[mbti]) {
+    var letters = mbti.split('').map(function (L) { return MBTI_LETTERS[L]; }).filter(Boolean);
+    t2 = '<b>' + esc(mbti) + ' — ' + MBTI_TYPES[mbti].name + '.</b> ' + MBTI_TYPES[mbti].line + ' In the glass: ' + letters.join('; ') + '.';
+  } else {
+    t2 = 'You did not give me your letters, so I will not invent them. Tell me your MBTI next time and the glass will sharpen — for now I read you from your chart alone.';
+  }
+
+  var t3 = (blood && BLOOD_ORACLE[blood]) ? BLOOD_ORACLE[blood] : BLOOD_UNKNOWN.oracle;
+
+  var grp = mbtiGroupOf(mbti);
+  var braid;
+  if (grp) braid = ELEMENT_TEMPER[el] + ' ' + MBTI_GROUPS[grp] + ' ';
+  else if (mbti) braid = ELEMENT_TEMPER[el] + ' With ' + esc(mbti) + ' in the mix, your letters colour how that element shows itself. ';
+  else braid = ELEMENT_ALONE[el] + ' ';
+  braid += 'Finally, ' + ((blood && BLOOD_SYNTH[blood]) ? BLOOD_SYNTH[blood] : BLOOD_UNKNOWN.synth) + ' ' + ELEMENT_CARRY[el];
+
+  var kw = prof.keywords.join(', ');
+  var yearLine = 'And 2027? The Yin Fire Goat is already padding through the glass. For your Day Master <span class="t-han">' + s.han + ' ' + s.rom + '</span>, the year turns on <b>' + kw + '</b>.';
+
+  var html = '<section class="card oracle-card" id="oracle-card">';
+  html += '<div class="oracle-head">' +
+      '<div class="oracle-avatar" aria-hidden="true"><svg viewBox="0 0 320 340"><use href="#sv-oracle"/></svg></div>' +
+      '<div><div class="eyebrow">Grandma’s Crystal-Ball Reading</div><h2 class="sec-title">The glass has spoken</h2>' +
+        '<div class="oracle-tags">' +
+          '<span class="oracle-tag"><span class="t-han">' + s.han + '</span>&nbsp;' + s.rom + ' · ' + e.en + '</span>' +
+          (mbti ? '<span class="oracle-tag">' + esc(mbti) + '</span>' : '<span class="oracle-tag">MBTI · not sure</span>') +
+          (blood ? '<span class="oracle-tag">Blood ' + blood + '</span>' : '<span class="oracle-tag">Blood · not sure</span>') +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  html += '<p class="oracle-voice">“Come closer, dear… let me look into the glass.”</p>';
+
+  html += '<div class="oracle-thread"><h4>The first thread · Day Master &amp; the five elements</h4><p>' + t1 + '</p></div>';
+  html += '<div class="oracle-thread"><h4>The second thread · your letters</h4><p>' + t2 + '</p></div>';
+  html += '<div class="oracle-thread"><h4>The third thread · your blood type</h4><p>' + t3 + '</p></div>';
+  html += '<div class="oracle-braid"><h4>When the three braid together</h4><p>' + braid + '</p></div>';
+  html += '<div class="oracle-thread"><h4>Her word on 2027</h4><p>' + yearLine + '</p></div>';
+
+  if (pro) {
+    html += '<div class="oracle-veil is-open">' +
+      '<div class="v-title">' + ico('ic-key') + 'The veil is lifted · Pro</div>' +
+      '<p>The key is in your hand, so the glass opens all the way. ' + prof.year27 + ' Your deep forecast — Career &amp; Wealth, Love &amp; Relationships, Health &amp; Energy — is waiting in the 2027 tab, and the Match tab will weigh a second chart against yours.</p>' +
+      '<div class="oracle-actions">' +
+        '<button class="btn btn-ghost btn-sm" type="button" data-action="go-tab" data-tab="2027">Read the 2027 forecast</button>' +
+        '<button class="btn btn-ghost btn-sm" type="button" data-action="go-tab" data-tab="match">Open Match</button>' +
+      '</div>' +
+    '</div>';
+  } else {
+    html += '<div class="oracle-veil">' +
+      '<div class="v-title">' + ico('ic-lock') + 'Beyond the veil · Pro</div>' +
+      '<p>That is as far as the glass will show for free. The deep 2027 forecast — Career &amp; Wealth, Love &amp; Relationships, Health &amp; Energy — and the harmony between two charts stay behind the Pro veil. Five dollars buys the key; the glass does the rest.</p>' +
+      '<div class="oracle-actions"><button class="btn btn-seal btn-sm" type="button" data-action="open-upgrade">' + ico('ic-key') + 'Unlock the full reading · $5</button></div>' +
+    '</div>';
+  }
+  html += '<p class="oracle-foot">Grandma reads for warmth and reflection — a story to keep, not medical, legal or financial advice. Your birth details, letters and blood type stay on this device.</p>';
+  html += '</section>';
+  return html;
+}
+
 function renderChart() {
   var el = $('view-chart');
   if (!state.birth) { el.innerHTML = ''; return; }
@@ -1827,15 +2175,17 @@ function renderChart() {
   var html = '';
   html += '<div class="profile-bar">' +
     '<div><div class="p-date">' + fmtLongDate(ch.input.y, ch.input.m, ch.input.d) + '</div>' +
-    '<div class="p-meta">' + (ch.input.hasTime ? fmtClock(ch.input.hh, ch.input.mm) + ' KST' : 'Time unknown') + ' · ' + ch.sajuYear + ' ' + yearPillarName(ch.sajuYear) + '</div></div>' +
+    '<div class="p-meta">' + (ch.input.hasTime ? fmtClock(ch.input.hh, ch.input.mm) + ' UTC+9' : 'Time unknown') + ' · ' + ch.sajuYear + ' ' + yearPillarName(ch.sajuYear) + '</div></div>' +
     '<button class="link-btn" type="button" data-action="edit-birth">' + ico('ic-edit') + 'Edit</button>' +
     '</div>';
+
+  html += oracleReadingHTML(ch, pro);
 
   html += '<section class="card dm-hero">' +
     '<div class="dm-top">' +
       '<div class="dm-char-frame"><span class="dm-char">' + s.han + '</span></div>' +
       '<div class="dm-head">' +
-        '<div class="eyebrow">Day Master <span class="dot"></span> 일간</div>' +
+        '<div class="eyebrow">Day Master </div>' +
         '<div class="dm-name">' + prof.arch + '</div>' +
         '<div class="dm-sub">' + s.rom + ' · ' + s.pol + ' ' + e.en + ' · ' + s.han + e.han + '</div>' +
       '</div>' +
@@ -1851,11 +2201,11 @@ function renderChart() {
     '</div>' +
     '</section>';
 
-  html += '<div class="sec-head"><div><div class="eyebrow">The Chart <span class="dot"></span> 사주</div><h2 class="sec-title">Four Pillars</h2></div>' +
+  html += '<div class="sec-head"><div><div class="eyebrow">The Chart </div><h2 class="sec-title">Four Pillars</h2></div>' +
     (pro ? '<span class="eyebrow" style="color:var(--seal)">Pro unlocked</span>' : '') + '</div>';
   html += '<section class="card pillars-card">' + pillarsCardHTML(ch, pro) + '</section>';
 
-  html += '<div class="sec-head"><div><div class="eyebrow">Balance <span class="dot"></span> 오행</div><h2 class="sec-title">Five Elements</h2></div></div>';
+  html += '<div class="sec-head"><div><div class="eyebrow">Balance </div><h2 class="sec-title">Five Elements</h2></div></div>';
   html += elementsCardHTML(ch);
 
   html += '<button class="card y-link" type="button" data-action="go-tab" data-tab="2027">' +
@@ -1897,7 +2247,7 @@ function render2027() {
   var html = '';
   html += '<div class="year-hero">' +
     '<div class="orn"><i></i></div>' +
-    '<div class="eyebrow" style="margin-bottom:10px">The year ahead <span class="dot"></span> 정미년</div>' +
+    '<div class="eyebrow" style="margin-bottom:10px">The year ahead </div>' +
     '<div class="y-han">' + YEAR_2027.han + '</div>' +
     '<div class="y-num">2027</div>' +
     '<div class="y-name">' + YEAR_2027.name + '</div>' +
@@ -1916,7 +2266,7 @@ function render2027() {
       '<div class="tg-box"><span>Year stem · 丁 Fire</span><b>' + y.stem.en + '</b><em>' + y.stem.han + '</em></div>' +
       '<div class="tg-box"><span>Year branch · 未 holds 己 Earth</span><b>' + y.branch.en + '</b><em>' + y.branch.han + '</em></div>' +
     '</div>' +
-    '<p class="pillars-note" style="text-align:left;margin-top:12px">The Ding-Wei year begins at Li Chun, ' + lc.d + ' February 2027 (' + fmtClock(lc.hh, lc.mm) + ' KST).</p>' +
+    '<p class="pillars-note" style="text-align:left;margin-top:12px">The Ding-Wei year begins at Li Chun, ' + lc.d + ' February 2027 (' + fmtClock(lc.hh, lc.mm) + ' UTC+9).</p>' +
     '</section>';
 
   html += '<div class="sec-head"><div><div class="eyebrow">' + (pro ? 'Included with Pro' : 'Pro reading') + '</div><h2 class="sec-title">Deep Forecast</h2></div></div>';
@@ -1943,10 +2293,10 @@ function render2027() {
    Match view
    ============================================================ */
 function matchLockedHTML() {
-  return '<div class="sec-head"><div><div class="eyebrow">Compatibility <span class="dot"></span> 궁합</div><h2 class="sec-title">Read Two Charts</h2></div></div>' +
+  return '<div class="sec-head"><div><div class="eyebrow">Compatibility </div><h2 class="sec-title">Read Two Charts</h2></div></div>' +
     '<div class="lockbox locked-match">' +
       '<div class="lock-preview" aria-hidden="true">' +
-        '<div class="card match-score"><div class="eyebrow">Element Harmony <span class="dot"></span> 궁합</div>' +
+        '<div class="card match-score"><div class="eyebrow">Element Harmony </div>' +
           '<div class="ms-num">82<small>/100</small></div><div class="ms-tier">Warm Accord</div>' +
           '<div class="ms-note">Easy to build with; the basics are on your side.</div>' +
           '<div class="ruler"><div class="r-line"></div><div class="r-marker" style="left:82%"></div>' +
@@ -1965,15 +2315,15 @@ function matchLockedHTML() {
       '</div>' +
       '<div class="lock-cover">' +
         '<span class="lock-emblem">' + ico('ic-lock') + '</span>' +
-        '<div class="lock-title">Compatibility · 궁합</div>' +
-        '<p class="lock-sub">Enter a second person’s birth date and K-Saju reads the harmony between your two charts — element score, stem and branch chemistry, and advice for the two of you.</p>' +
+        '<div class="lock-title">Compatibility</div>' +
+        '<p class="lock-sub">Enter a second person’s birth date and Four Pillars reads the harmony between your two charts — element score, stem and branch chemistry, and advice for the two of you.</p>' +
         '<button class="btn btn-seal btn-sm" type="button" data-action="open-upgrade">' + ico('ic-key') + 'Unlock with Pro · $5</button>' +
       '</div>' +
     '</div>';
 }
 
 function matchFormHTML() {
-  return '<div class="sec-head"><div><div class="eyebrow">Compatibility <span class="dot"></span> 궁합</div><h2 class="sec-title">Read Two Charts</h2></div></div>' +
+  return '<div class="sec-head"><div><div class="eyebrow">Compatibility </div><h2 class="sec-title">Read Two Charts</h2></div></div>' +
     '<form class="card match-form" id="match-form" novalidate>' +
       '<div class="match-tag">' + ico('ic-match') + 'Pro · Element Harmony</div>' +
       '<h2 style="margin-top:8px">Who are you reading?</h2>' +
@@ -1987,7 +2337,7 @@ function matchFormHTML() {
         '<input class="input" id="match-date" type="date" min="1900-01-01" max="2100-12-31" required>' +
       '</div>' +
       '<div class="field" id="match-time-wrap">' +
-        '<label for="match-time">Their time of birth <span class="label-opt">optional · KST</span></label>' +
+        '<label for="match-time">Their time of birth <span class="label-opt">optional · UTC+9</span></label>' +
         '<input class="input" id="match-time" type="time" step="60">' +
       '</div>' +
       '<label class="toggle-row" for="match-notime">' +
@@ -2018,7 +2368,7 @@ function matchResultHTML(chA, chB, name) {
 
   var html = '';
   html += '<div class="card match-score">' +
-    '<div class="eyebrow">Element Harmony <span class="dot"></span> 궁합</div>' +
+    '<div class="eyebrow">Element Harmony </div>' +
     '<div class="ms-num">' + m.score + '<small>/100</small></div>' +
     '<div class="ms-tier">' + m.tier.name + '</div>' +
     '<div class="ms-note">' + m.tier.note + '</div>' +
@@ -2118,29 +2468,29 @@ function renderAbout() {
   var pro = isPro();
   var sub = pro ? 'Licensed on this device' + (state.license.source === 'demo' ? ' · demo preview' : '') : 'Full matrix, deep forecast & compatibility';
   var html = '';
-  html += '<div class="sec-head" style="margin-top:2px"><div><div class="eyebrow">About K-Saju</div><h2 class="sec-title">The reading behind the reading</h2></div></div>';
+  html += '<div class="sec-head" style="margin-top:2px"><div><div class="eyebrow">About Four Pillars</div><h2 class="sec-title">The reading behind the reading</h2></div></div>';
 
   html += '<section class="card about-card">' +
-    '<h3>What is Saju?</h3>' +
-    '<p><b>Saju (사주)</b> — “four pillars” — is the Korean tradition of reading a life from the year, month, day and hour of birth. Each pillar is a pair: a Heavenly Stem above and an Earthly Branch below, eight characters in all (四柱八字).</p>' +
-    '<p>At the centre stands your <b>Day Master (일간)</b>, the Heavenly Stem of your birth day — the “you” that the rest of the chart is read against.</p>' +
+    '<h3>What are the Four Pillars?</h3>' +
+    '<p><b>Four Pillars (四柱)</b> — “four pillars” — is the classical Eastern tradition of reading a life from the year, month, day and hour of birth. Each pillar is a pair: a Heavenly Stem above and an Earthly Branch below, eight characters in all (四柱八字).</p>' +
+    '<p>At the centre stands your <b>Day Master (日干)</b>, the Heavenly Stem of your birth day — the “you” that the rest of the chart is read against.</p>' +
     '</section>';
 
   html += '<section class="card about-card">' +
     '<h3>The Five Elements</h3>' +
-    '<p>Every stem and branch belongs to one of five elements — <b>Wood, Fire, Earth, Metal and Water (오행)</b>. They feed one another in a cycle and check one another in another. K-Saju counts them across your active pillars to show what is plentiful, what is missing, and what to invite into daily life.</p>' +
+    '<p>Every stem and branch belongs to one of five elements — <b>Wood, Fire, Earth, Metal and Water (五行)</b>. They feed one another in a cycle and check one another in another. Four Pillars counts them across your active pillars to show what is plentiful, what is missing, and what to invite into daily life.</p>' +
     '</section>';
 
   html += '<section class="card about-card">' +
     '<h3>How your chart is calculated</h3>' +
     '<ul class="about-list">' +
-      '<li>' + ico('ic-spark') + '<span><b>Year pillar</b> turns at 입춘, Li Chun (315° solar longitude) — not on 1 January. The 60-cycle is anchored so that 1984 is 甲子, 2026 丙午 and 2027 丁未.</span></li>' +
-      '<li>' + ico('ic-spark') + '<span><b>Month pillar</b> follows the twelve solar-term boundaries, with month stems from the Five Tigers rule (오호둔법).</span></li>' +
+      '<li>' + ico('ic-spark') + '<span><b>Year pillar</b> turns at Li Chun (立春, 315° solar longitude) — not on 1 January. The 60-cycle is anchored so that 1984 is 甲子, 2026 丙午 and 2027 丁未.</span></li>' +
+      '<li>' + ico('ic-spark') + '<span><b>Month pillar</b> follows the twelve solar-term boundaries, with month stems from the Five Tigers rule.</span></li>' +
       '<li>' + ico('ic-spark') + '<span><b>Day pillar</b> uses the Julian Day Number anchored to 2000-01-01 = 戊午 (and 1900-01-01 = 甲戌).</span></li>' +
-      '<li>' + ico('ic-spark') + '<span><b>Hour pillar</b> uses two-hour branches with the Five Rats rule (오자두법); leave the time blank and the hour pillar stays open.</span></li>' +
-      '<li>' + ico('ic-spark') + '<span><b>Ten Gods (십신)</b> name how each stem and branch relates to your Day Master; they unlock with Pro.</span></li>' +
+      '<li>' + ico('ic-spark') + '<span><b>Hour pillar</b> uses two-hour branches with the Five Rats rule; leave the time blank and the hour pillar stays open.</span></li>' +
+      '<li>' + ico('ic-spark') + '<span><b>Ten Gods (十神)</b> name how each stem and branch relates to your Day Master; they unlock with Pro.</span></li>' +
     '</ul>' +
-    '<p class="disclaimer">Solar-term moments are found from an astronomical solar-longitude calculation (accurate to a few minutes) and read on Korean Standard Time, UTC+9. If you were born far from Korea near a solar-term date, your year or month pillar can differ by one from a chart cast in local time. The day turns at midnight; some traditions turn it at 23:00 for the late Rat hour.</p>' +
+    '<p class="disclaimer">Solar-term moments are found from an astronomical solar-longitude calculation (accurate to a few minutes) and read on UTC+9 standard time. If you were born far from that time zone near a solar-term date, your year or month pillar can differ by one from a chart cast in local time. The day turns at midnight; some traditions turn it at 23:00 for the late Rat hour.</p>' +
     '</section>';
 
   html += '<section class="card about-card">' +
@@ -2153,7 +2503,7 @@ function renderAbout() {
     '</section>';
 
   html += '<section class="card about-card">' +
-    '<h3>K-Saju Pro</h3>' +
+    '<h3>Four Pillars Pro</h3>' +
     '<div class="license-box">' +
       '<div><div class="lb-state">' + (pro ? 'Pro is active' : 'Free plan') + '</div><div class="lb-sub">' + sub + '</div></div>' +
       '<span class="seal-sm" aria-hidden="true"><svg viewBox="0 0 48 48" style="width:26px;height:26px;color:var(--seal)"><use href="#s-seal"/></svg></span>' +
@@ -2161,15 +2511,15 @@ function renderAbout() {
     '<div style="margin-top:12px">' +
       (pro
         ? '<button class="btn btn-ghost btn-sm btn-block" type="button" data-action="open-upgrade">' + ico('ic-key') + 'License details</button>'
-        : '<button class="btn btn-seal btn-sm btn-block" type="button" data-action="open-upgrade">' + ico('ic-lock') + 'Unlock K-Saju Pro · $5</button>') +
+        : '<button class="btn btn-seal btn-sm btn-block" type="button" data-action="open-upgrade">' + ico('ic-lock') + 'Unlock Four Pillars Pro · $5</button>') +
     '</div>' +
     '<p class="disclaimer">Pro is a one-time $5 purchase on Gumroad. <a href="' + esc(GUMROAD_PRODUCT_URL) + '" target="_blank" rel="noopener" style="color:var(--seal)">Open the product page</a>.</p>' +
     '</section>';
 
   html += '<section class="card about-card">' +
     '<h3>A note on reading</h3>' +
-    '<p>K-Saju is written for reflection and delight, in the spirit of the old Korean almanacs — not as a substitute for medical, legal or financial advice. Take what rings true, leave the rest on the page.</p>' +
-    '<p class="disclaimer">K-Saju · Korean Four Pillars · Hanji, ink and the sixty-cycle.</p>' +
+    '<p>Four Pillars is written for reflection and delight, in the spirit of the old almanacs — not as a substitute for medical, legal or financial advice. Take what rings true, leave the rest on the page.</p>' +
+    '<p class="disclaimer">Four Pillars · Eastern Birth Chart · Hanji, ink and the sixty-cycle.</p>' +
     '</section>';
 
   el.innerHTML = html;
@@ -2192,11 +2542,11 @@ function renderMasthead() {
   if (isPro()) {
     pill.classList.add('is-pro');
     pill.innerHTML = ico('ic-check') + '<span>Pro</span>';
-    pill.setAttribute('aria-label', 'K-Saju Pro is active');
+    pill.setAttribute('aria-label', 'Four Pillars Pro is active');
   } else {
     pill.classList.remove('is-pro');
     pill.innerHTML = ico('ic-lock') + '<span>Pro · $5</span>';
-    pill.setAttribute('aria-label', 'Unlock K-Saju Pro for five dollars');
+    pill.setAttribute('aria-label', 'Unlock Four Pillars Pro for five dollars');
   }
 }
 
@@ -2285,7 +2635,7 @@ function renderUpgradeSheet() {
     var srcTxt = demo ? 'Preview license — not a real purchase.' : 'Gumroad license · saved on this device.';
     body.innerHTML = '<div class="sheet-head">' +
         '<span class="seal" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#s-seal"/></svg></span>' +
-        '<h2 id="sheet-title">K-Saju Pro</h2>' +
+        '<h2 id="sheet-title">Four Pillars Pro</h2>' +
         '<p class="sheet-sub">Your full reading is unlocked on this device.</p>' +
       '</div>' +
       '<div class="pro-active-box">' +
@@ -2297,17 +2647,17 @@ function renderUpgradeSheet() {
   }
   var html = '<div class="sheet-head">' +
       '<span class="seal" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#s-seal"/></svg></span>' +
-      '<h2 id="sheet-title">K-Saju Pro</h2>' +
+      '<h2 id="sheet-title">Four Pillars Pro</h2>' +
       '<p class="sheet-sub">The whole chart, the whole year, and the harmony between two people. Bought once, kept forever.</p>' +
       '<div class="price">$5 <small>USD · one-time</small></div>' +
     '</div>' +
     '<ul class="unlock-list">' +
       '<li><span class="ul-ic">' + ico('ic-chart') + '</span><div><b>Full 4-Pillar Matrix</b><span>Year, Month, Day and Hour stems and branches, Ten Gods and the elemental interaction summary.</span></div></li>' +
       '<li><span class="ul-ic">' + ico('ic-year') + '</span><div><b>2027 Deep Forecast</b><span>Career &amp; Wealth, Love &amp; Relationships, and Health &amp; Energy — for your Day Master in the Ding-Wei year.</span></div></li>' +
-      '<li><span class="ul-ic">' + ico('ic-match') + '</span><div><b>Compatibility · 궁합</b><span>Enter a second birthday and read your Element Harmony score, stem and branch chemistry, and advice for the two of you.</span></div></li>' +
+      '<li><span class="ul-ic">' + ico('ic-match') + '</span><div><b>Compatibility</b><span>Enter a second birthday and read your Element Harmony score, stem and branch chemistry, and advice for the two of you.</span></div></li>' +
       '<li><span class="ul-ic">' + ico('ic-shield') + '</span><div><b>No banner, forever</b><span>The free-plan banner is removed from the app for good.</span></div></li>' +
     '</ul>' +
-    '<a class="btn btn-seal btn-block" id="buy-pro" href="' + esc(GUMROAD_PRODUCT_URL) + '" target="_blank" rel="noopener">Get K-Saju Pro — $5 ' + ico('ic-arrow') + '</a>' +
+    '<a class="btn btn-seal btn-block" id="buy-pro" href="' + esc(GUMROAD_PRODUCT_URL) + '" target="_blank" rel="noopener">Get Four Pillars Pro — $5 ' + ico('ic-arrow') + '</a>' +
     '<div class="sheet-or">Already purchased?</div>' +
     '<label class="eyebrow" for="license-input" style="display:block;margin-bottom:7px">Gumroad license key</label>' +
     '<div class="key-row">' +
@@ -2407,7 +2757,7 @@ function verifyLicense() {
           return;
         }
         activatePro(key, 'gumroad');
-        toast('K-Saju Pro unlocked');
+        toast('Four Pillars Pro unlocked');
         return;
       }
       if (r.res.status === 429) setSheetMsg('Too many attempts right now. Please wait a minute and try again.', 'err');
@@ -2428,6 +2778,30 @@ function verifyLicense() {
 /* ============================================================
    Toast & render-all
    ============================================================ */
+function oracleIsOpen() { var ov = $('oracle-overlay'); return !!(ov && !ov.hidden); }
+function finishOracleReveal() {
+  var ov = $('oracle-overlay');
+  if (!ov || ov.hidden) return;
+  clearTimeout(oracleTimer);
+  ov.classList.add('is-out');
+  oracleTimer = setTimeout(function () {
+    ov.hidden = true;
+    ov.classList.remove('is-out');
+    var cb = oraclePending; oraclePending = null;
+    if (cb) cb();
+  }, 220);
+}
+function playOracleReveal(done) {
+  var ov = $('oracle-overlay');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!ov || oracleDelayMs <= 0 || reduce) { if (done) done(); return; }
+  oraclePending = done;
+  ov.hidden = false;
+  ov.classList.remove('is-out');
+  clearTimeout(oracleTimer);
+  oracleTimer = setTimeout(finishOracleReveal, oracleDelayMs);
+}
+
 function toast(msg) {
   var t = $('toast');
   if (!t) return;
@@ -2479,8 +2853,12 @@ function bindEvents() {
   });
 
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape') closeSheet();
+    if (ev.key === 'Escape') { if (oracleIsOpen()) finishOracleReveal(); else closeSheet(); }
+    else if (oracleIsOpen() && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); finishOracleReveal(); }
   });
+
+  var oracleOv = $('oracle-overlay');
+  if (oracleOv) oracleOv.addEventListener('click', function () { finishOracleReveal(); });
 }
 
 function boot() {
@@ -2496,7 +2874,7 @@ function boot() {
   }
 
   /* QA hook — read-only helpers plus Pro simulation for automated tests. */
-  window.__ksaju = {
+  window.__fourPillars = {
     version: '1.0',
     compute: buildChart,
     parseChart: parseChart,
@@ -2514,7 +2892,12 @@ function boot() {
     STORAGE_KEY: STORAGE_KEY,
     GUMROAD_PRODUCT_ID: GUMROAD_PRODUCT_ID,
     GUMROAD_PRODUCT_URL: GUMROAD_PRODUCT_URL,
-    ENABLE_DEMO_PRO: ENABLE_DEMO_PRO
+    ENABLE_DEMO_PRO: ENABLE_DEMO_PRO,
+    ORACLE_MS: oracleDelayMs,
+    setOracleDelay: function (ms) { oracleDelayMs = (typeof ms === 'number') ? ms : oracleDelayMs; this.ORACLE_MS = oracleDelayMs; return oracleDelayMs; },
+    finishOracle: finishOracleReveal,
+    oracleReading: oracleReadingHTML,
+    mbtiTypes: MBTI_TYPES
   };
 }
 

@@ -1,7 +1,7 @@
 {
-  "name": "K-Saju — Korean Four Pillars",
-  "short_name": "K-Saju",
-  "description": "Read your Korean Four Pillars (사주) — Day Master, Five Elements balance and the 2027 Ding-Wei Yin Fire Goat forecast — in quiet, careful English.",
+  "name": "Four Pillars — Eastern Birth Chart",
+  "short_name": "Four Pillars",
+  "description": "Read your Eastern birth chart — Day Master, Five Elements balance and the 2027 Ding-Wei Yin Fire Goat forecast — in quiet, careful English.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
