@@ -543,6 +543,14 @@ svg use { pointer-events: none; }
 .oracle-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
 .oracle-tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border: 1px solid var(--line-2); border-radius: 2px; font-size: 8.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); background: rgba(251, 248, 242, .8); }
 .oracle-voice { position: relative; font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.35; color: var(--seal); margin-top: 14px; }
+.oracle-tier { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; font-size: 10px; line-height: 1.45; color: var(--muted); }
+.ot-pill { padding: 3px 7px; border: 1px solid var(--line-2); border-radius: 2px; font-size: 8.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--seal); background: rgba(250, 246, 238, .9); white-space: nowrap; }
+.oracle-veil .veil-lead { font-size: 12.5px; line-height: 1.6; color: var(--ink); }
+.veil-list { margin-top: 9px; display: grid; gap: 7px; }
+.veil-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; line-height: 1.5; color: var(--ink-soft); }
+.veil-list .ico { width: 14px; height: 14px; color: var(--seal); margin-top: 2px; }
+.veil-list b { color: var(--ink); }
+.oracle-veil .veil-note { font-size: 10px; color: var(--muted); margin-top: 8px; }
 .oracle-thread { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .oracle-thread h4 { font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .oracle-thread p { font-size: 12.5px; line-height: 1.62; color: var(--ink-soft); margin-top: 5px; }
@@ -576,6 +584,20 @@ svg use { pointer-events: none; }
 @keyframes oracleFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes oracleShimmer { 0% { left: -30%; opacity: 0; } 30% { opacity: .9; } 100% { left: 106%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .oracle-halo, .oracle-art-wrap, .oracle-shimmer:before, .oracle-whisper, .oracle-sub { animation: none; } }
+
+/* ---------- Zodiac Animal card ---------- */
+.zodiac-card { position: relative; overflow: hidden; padding: 16px 16px 15px; background: linear-gradient(180deg, #FAF3E6 0%, var(--paper-2) 100%); }
+.zodiac-head { display: flex; align-items: center; gap: 13px; }
+.zodiac-badge { width: 68px; height: 68px; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--line-2); background: radial-gradient(circle at 50% 38%, #FFF9EC 0%, #F5E9CF 70%, #ECDDBE 100%); display: flex; align-items: center; justify-content: center; color: var(--seal); box-shadow: inset 0 0 0 3px rgba(250, 246, 238, .8); }
+.zodiac-badge svg { width: 42px; height: 42px; display: block; }
+.zodiac-head .sec-title { font-size: 24px; margin-top: 2px; }
+.zodiac-head .sec-title .han { color: var(--seal); font-size: 22px; }
+.zodiac-sub { font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.zodiac-text { font-size: 12.5px; line-height: 1.62; color: var(--ink-soft); margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--line); }
+.zodiac-aff { margin-top: 11px; padding: 11px 12px; border: 1px solid var(--line); border-left: 2px solid var(--seal); border-radius: 2px; background: rgba(250, 246, 238, .8); }
+.zodiac-aff .za-title { display: flex; align-items: center; gap: 6px; font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--seal); }
+.zodiac-aff .za-title .ico { width: 12px; height: 12px; }
+.zodiac-aff p { font-size: 12px; line-height: 1.6; color: var(--ink-soft); margin-top: 5px; }
 
 </style>
 </head>
@@ -807,6 +829,114 @@ svg use { pointer-events: none; }
       <path d="M234,256 q-10,-6 -20,-2 M236,264 q-12,-4 -24,0" fill="none" stroke="#C79A70" stroke-width="1.6" stroke-linecap="round"/>
       <path d="M130,298 q30,15 60,0 l-6,12 q-24,8 -48,0 z" fill="#8B3A2B"/>
       <rect x="142" y="300" width="36" height="5" rx="2.5" fill="#A34A36"/>
+    </symbol>
+
+    <!-- 12 Zodiac Animal emblems -->
+    <symbol id="zo-rat" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="16.5" cy="15.5" r="5"/><circle cx="31.5" cy="15.5" r="5"/>
+        <path d="M12 27c0-7 5.4-12 12-12s12 5 12 12-5.4 12-12 12-12-5-12-12z"/>
+        <path d="M19.5 25.5h.01M28.5 25.5h.01" stroke-width="2.6"/>
+        <path d="M24 29v3M20 30q-4 0-6 2M28 30q4 0 6 2"/>
+        <path d="M34 37c4 1 6 4 4 6"/>
+      </g>
+    </symbol>
+    <symbol id="zo-ox" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 15c-4-4-3-9 2-10 1 4 3 6 6 7"/>
+        <path d="M36 15c4-4 3-9-2-10-1 4-3 6-6 7"/>
+        <path d="M13 17c-1 12 3 22 11 24 8-2 12-12 11-24-6-3-16-3-22 0z"/>
+        <path d="M19.5 26h.01M28.5 26h.01" stroke-width="2.6"/>
+        <path d="M19 33q5 3 10 0"/>
+      </g>
+    </symbol>
+    <symbol id="zo-tiger" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 17l2-9 8 5M38 17l-2-9-8 5"/>
+        <path d="M24 13c8 0 14 6 14 14s-6 14-14 14-14-6-14-14 6-14 14-14z"/>
+        <path d="M24 13v6M18 14l2 5M30 14l-2 5"/>
+        <path d="M18.5 24.5h.01M29.5 24.5h.01" stroke-width="2.6"/>
+        <path d="M21 29l3 2 3-2"/>
+        <path d="M16 31l-5-1M16 34l-5 2M32 31l5-1M32 34l5 2"/>
+      </g>
+    </symbol>
+    <symbol id="zo-rabbit" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 18c-3-4-4-12-1-14 3-1 5 5 5 12"/>
+        <path d="M30 18c3-4 4-12 1-14-3-1-5 5-5 12"/>
+        <path d="M24 17c7 0 12 5.5 12 12.5S30.5 42 24 42s-12-5.5-12-12.5S17 17 24 17z"/>
+        <path d="M19 27h.01M29 27h.01" stroke-width="2.6"/>
+        <path d="M24 30v3M21 33l3 2 3-2"/>
+      </g>
+    </symbol>
+    <symbol id="zo-dragon" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 34c4-9 10-11 15-6 3 3 7 3 9-2 2-4 6-4 8-1"/>
+        <path d="M15 23c1-7 8-10 13-7l4 3-3 6"/>
+        <path d="M33 18c2-4 5-6 8-5M34 22l6 1"/>
+        <path d="M26 22h.01" stroke-width="2.6"/>
+        <path d="M36 28c2 5 0 10-5 12M10 39q-2 4 2 5"/>
+      </g>
+    </symbol>
+    <symbol id="zo-snake" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M31 11c-9-4-17 1-17 8 0 6 6 8 12 8 6 0 9 3 9 7 0 6-6 8-13 7-4-.5-7-2-8-4"/>
+        <path d="M27 16h.01" stroke-width="2.6"/>
+        <path d="M34 12l5-2M34 13l5 2"/>
+      </g>
+    </symbol>
+    <symbol id="zo-horse" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 42c0-9 3-15 8-20l7-10c1-2 4-2 5 0l4 6-5 4c0 8-2 15-5 20"/>
+        <path d="M28 12c-4-1-7 0-9 4M22 19c3 1 5 3 6 6"/>
+        <path d="M31 19h.01" stroke-width="2.6"/>
+        <path d="M36 22q3 0 4 3"/>
+      </g>
+    </symbol>
+    <symbol id="zo-goat" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 15c-5-3-9-1-8 4 1 4 5 6 9 4"/>
+        <path d="M33 15c5-3 9-1 8 4-1 4-5 6-9 4"/>
+        <path d="M24 15c7 0 11 5 11 12 0 8-5 13-11 13s-11-5-11-13c0-7 4-12 11-12z"/>
+        <path d="M19 25h.01M29 25h.01" stroke-width="2.6"/>
+        <path d="M24 29v3M21 33q3 2 6 0"/>
+        <path d="M24 40v5"/>
+      </g>
+    </symbol>
+    <symbol id="zo-monkey" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="24" r="5"/><circle cx="37" cy="24" r="5"/>
+        <path d="M24 12c8 0 14 6 14 14S32 40 24 40s-14-6-14-14 6-14 14-14z"/>
+        <path d="M19 26h.01M29 26h.01" stroke-width="2.6"/>
+        <path d="M18 31q6 5 12 0"/>
+      </g>
+    </symbol>
+    <symbol id="zo-rooster" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 13c0-4 4-5 5-2 1-4 6-4 6 0 3-1 5 2 3 5"/>
+        <path d="M22 16c5-2 9 1 10 6 1 4 0 8-3 11-3 3-8 3-10-1-2-4-1-13 3-16z"/>
+        <path d="M33 21l6 2-5 4"/>
+        <path d="M26 21h.01" stroke-width="2.6"/>
+        <path d="M17 28c-5 2-7 8-4 13 3 4 10 4 13 0"/>
+        <path d="M30 34c4 1 7 5 6 8"/>
+      </g>
+    </symbol>
+    <symbol id="zo-dog" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 14c-6 2-8 8-5 14 2 4 5 4 7 2M34 14c6 2 8 8 5 14-2 4-5 4-7 2"/>
+        <path d="M15 20c0-6 4-9 9-9s9 3 9 9c0 9-4 16-9 19-5-3-9-10-9-19z"/>
+        <path d="M21 23h.01M27 23h.01" stroke-width="2.6"/>
+        <path d="M24 27v2M22 31q2 2 4 0"/>
+      </g>
+    </symbol>
+    <symbol id="zo-pig" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 18c-3-4-2-9 3-9 3 0 5 2 6 5M36 18c3-4 2-9-3-9-3 0-5 2-6 5"/>
+        <path d="M24 15c8 0 14 5 14 12s-6 14-14 14-14-7-14-14 6-12 14-12z"/>
+        <ellipse cx="24" cy="29" rx="6" ry="4.5"/>
+        <path d="M22 29h.01M26 29h.01" stroke-width="2.4"/>
+        <path d="M17.5 22h.01M30.5 22h.01" stroke-width="2.6"/>
+      </g>
     </symbol>
   </defs>
 </svg>
@@ -1931,8 +2061,8 @@ function pillarsCardHTML(ch, pro) {
   html += '</div>';
 
   if (!pro) {
-    html += '<p class="pillars-note">Your Day pillar is free. Year, Month and Hour — with Ten Gods and the interaction summary — come with Pro.</p>' +
-      '<button class="btn btn-seal btn-block pillars-unlock" type="button" data-action="open-upgrade">' + ico('ic-lock') + 'Unlock all four pillars · $5</button>';
+    html += '<p class="pillars-note">Your Day pillar is part of the free Basic Reading. Unlock Pro — $5 one-time on Gumroad — to open the full Four-Pillars Matrix: Year, Month and Hour pillars, Ten Gods and the elemental interaction summary.</p>' +
+      '<button class="btn btn-seal btn-block pillars-unlock" type="button" data-action="open-upgrade">' + ico('ic-lock') + 'Unlock the full Four Pillars · $5 one-time</button>';
     return html;
   }
 
@@ -2090,11 +2220,89 @@ function mbtiGroupOf(m) {
   return MBTI_GROUPS[k] ? k : null;
 }
 
+/* ---------- 12 Zodiac Animals (Year Pillar branch) ---------- */
+var ZODIAC = [
+  { key: 'rat', emblem: 'zo-rat', en: 'Rat', han: '子', rom: 'Zi',
+    person: 'Clever, observant and famously hard to catch off guard — you spot the opening while everyone else is still reading the map.',
+    blend: 'your Rat\u2019s quick wit keeps your element alert to every opening.',
+    y27: 'A quieter year for the Rat — less spotlight, more groundwork. Keep your circle close and your accounts clear.' },
+  { key: 'ox', emblem: 'zo-ox', en: 'Ox', han: '丑', rom: 'Chou',
+    person: 'Patient, dependable and immovable once you have decided — you would rather plod true than gallop false.',
+    blend: 'your Ox\u2019s slow steadiness gives your element deep roots and a patient season.',
+    y27: 'The Ox and the Goat stand face to face across the wheel — a year of differing opinions, best met with slow words and patience.' },
+  { key: 'tiger', emblem: 'zo-tiger', en: 'Tiger', han: '寅', rom: 'Yin',
+    person: 'Bold, generous and a little wild — you walk into a room and the weather changes.',
+    blend: 'your Tiger\u2019s boldness pushes your element out into the sunlight.',
+    y27: 'The Goat\u2019s calm earth gives your fire somewhere to land — a good year to turn daring into a plan that lasts.' },
+  { key: 'rabbit', emblem: 'zo-rabbit', en: 'Rabbit', han: '卯', rom: 'Mao',
+    person: 'Gentle, tactful and quietly discerning — you notice what is delicate before anyone else does.',
+    blend: 'your Rabbit\u2019s tact makes your element graceful in company.',
+    y27: 'Rabbit and Goat are trine allies — doors open this year through friends and quiet collaboration.' },
+  { key: 'dragon', emblem: 'zo-dragon', en: 'Dragon', han: '辰', rom: 'Chen',
+    person: 'Ambitious, confident and larger than life — you carry a weather of your own.',
+    blend: 'your Dragon\u2019s bigness gives your element a grander stage.',
+    y27: 'A year to trade spectacle for substance — the Goat rewards patient craft more than grand entrances.' },
+  { key: 'snake', emblem: 'zo-snake', en: 'Snake', han: '巳', rom: 'Si',
+    person: 'Wise, private and hypnotically calm — you read the whole board while seeming to watch only the candle.',
+    blend: 'your Snake\u2019s quiet insight teaches your element when to move and when to wait.',
+    y27: 'Earth follows Fire — the Goat may prove generous to your plans, especially the ones you kept quiet.' },
+  { key: 'horse', emblem: 'zo-horse', en: 'Horse', han: '午', rom: 'Wu',
+    person: 'Free-spirited, warm and fast — you would rather be moving toward something than standing still for anyone.',
+    blend: 'your Horse\u2019s free stride carries your element further and faster.',
+    y27: 'Horse and Goat are Six Harmony partners — 2027 is a natural ally year: people and chances come to you, so choose your pace.' },
+  { key: 'goat', emblem: 'zo-goat', en: 'Goat', han: '未', rom: 'Wei',
+    person: 'Gentle, artistic and quietly stubborn — you make beautiful things at your own unhurried pace.',
+    blend: 'your Goat\u2019s gentleness shapes your element into something beautiful and unhurried.',
+    y27: 'Your own year (本命年) — a mirror year: vivid, a little intense and very memorable. Wear a touch of red, and don\u2019t let the spotlight rush you.' },
+  { key: 'monkey', emblem: 'zo-monkey', en: 'Monkey', han: '申', rom: 'Shen',
+    person: 'Ingenious, playful and lightning-quick — you solve problems sideways, for the fun of it.',
+    blend: 'your Monkey\u2019s clever hands find your element a sideways route.',
+    y27: 'The Goat asks you to slow down and finish what you started — brilliant ideas pay best this year when followed through.' },
+  { key: 'rooster', emblem: 'zo-rooster', en: 'Rooster', han: '酉', rom: 'You',
+    person: 'Exacting, articulate and observant — you have an eye for what is true and a voice for it.',
+    blend: 'your Rooster\u2019s exact eye trims your element into clean lines.',
+    y27: 'A year to let others shine first — your precision is noticed, but the Goat prefers persuasion to declaration.' },
+  { key: 'dog', emblem: 'zo-dog', en: 'Dog', han: '戌', rom: 'Xu',
+    person: 'Loyal, honest and steady — you stand by your people and by your word.',
+    blend: 'your Dog\u2019s loyalty gives your element people and promises worth it.',
+    y27: 'Earth meets earth — quiet loyalty is repaid this year. Guard your rest, and don\u2019t carry everyone else\u2019s worries.' },
+  { key: 'pig', emblem: 'zo-pig', en: 'Pig', han: '亥', rom: 'Hai',
+    person: 'Generous, sincere and cheerful — you bring good fortune wherever you share a table.',
+    blend: 'your Pig\u2019s open hand makes your element generous and shared.',
+    y27: 'Pig and Goat are trine allies — a warm year for friendships, teamwork and the things you enjoy making.' }
+];
+
+function zodiacOf(ch) { return ZODIAC[ch.pillars.year.branchIdx]; }
+
+function zodiacCardHTML(ch) {
+  var zi = ch.pillars.year.branchIdx;
+  var z = ZODIAC[zi];
+  var zEl = ELEMENTS[BRANCHES[zi].el];
+  var html = '<section class="card zodiac-card" id="zodiac-card">';
+  html += '<div class="zodiac-head">' +
+      '<div class="zodiac-badge" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#' + z.emblem + '"/></svg></div>' +
+      '<div>' +
+        '<div class="eyebrow">Your Zodiac Animal · Year Pillar</div>' +
+        '<h2 class="sec-title">Year of the ' + z.en + ' · <span class="han">' + z.han + '</span></h2>' +
+        '<div class="zodiac-sub">' + z.rom + ' · ' + zEl.en + ' branch · ' + ch.sajuYear + ' ' + yearPillarName(ch.sajuYear) + '</div>' +
+      '</div>' +
+    '</div>';
+  html += '<p class="zodiac-text">' + z.person + '</p>';
+  html += '<div class="zodiac-aff"><div class="za-title">' + ico('ic-year') + '2027 affinity · Yin Fire Goat</div><p>' + z.y27 + '</p></div>';
+  html += '</section>';
+  return html;
+}
+
 function oracleReadingHTML(ch, pro) {
   var b = state.birth || {};
   var mbti = String(b.mbti || '').toUpperCase();
   var blood = String(b.blood || '').toUpperCase();
   var s = STEMS[ch.dmStem], e = ELEMENTS[ch.dmElement], prof = s, el = ch.dmElement;
+  var zi = ch.pillars.year.branchIdx;
+  var z = ZODIAC[zi];
+  var zEl = ELEMENTS[BRANCHES[zi].el];
+
+  var t0 = '<b>Year of the ' + z.en + '</b> — <span class="t-han">' + z.han + '</span> ' + z.rom + ', the ' + zEl.en + ' branch. ' + z.person;
 
   var t1 = ELEMENT_ORACLE[el] + ' Your Day Master is <b>' + prof.arch + '</b> (<span class="t-han">' + s.han + ' ' + s.rom + '</span>, ' + s.pol + ' ' + e.en + '). ' +
     (STRENGTH_ORACLE[ch.strengthLabel] || 'The support is light — you read the weather better than you fight it; your power is insight, not push.');
@@ -2114,20 +2322,26 @@ function oracleReadingHTML(ch, pro) {
   var t3 = (blood && BLOOD_ORACLE[blood]) ? BLOOD_ORACLE[blood] : BLOOD_UNKNOWN.oracle;
 
   var grp = mbtiGroupOf(mbti);
-  var braid;
-  if (grp) braid = ELEMENT_TEMPER[el] + ' ' + MBTI_GROUPS[grp] + ' ';
-  else if (mbti) braid = ELEMENT_TEMPER[el] + ' With ' + esc(mbti) + ' in the mix, your letters colour how that element shows itself. ';
-  else braid = ELEMENT_ALONE[el] + ' ';
+  var braid = 'Four threads, one cloth: a <b>' + z.en + '</b> born in ' + ch.sajuYear + ', a <b>' + e.en + '</b> Day Master' +
+    (mbti && MBTI_TYPES[mbti] ? ', an <b>' + esc(mbti) + '</b> mind' : '') +
+    (blood && BLOOD_ORACLE[blood] ? ' and <b>type ' + blood + '</b> blood' : '') + '. ';
+  braid += ELEMENT_TEMPER[el] + ' ';
+  if (grp) braid += MBTI_GROUPS[grp] + ' ';
+  else if (mbti) braid += 'With ' + esc(mbti) + ' in the mix, your letters colour how that element shows itself. ';
+  else braid += ELEMENT_ALONE[el] + ' ';
+  var blendCap = z.blend.charAt(0).toUpperCase() + z.blend.slice(1);
+  braid += 'And the ' + z.en + ' in you? ' + blendCap + ' ';
   braid += 'Finally, ' + ((blood && BLOOD_SYNTH[blood]) ? BLOOD_SYNTH[blood] : BLOOD_UNKNOWN.synth) + ' ' + ELEMENT_CARRY[el];
 
   var kw = prof.keywords.join(', ');
-  var yearLine = 'And 2027? The Yin Fire Goat is already padding through the glass. For your Day Master <span class="t-han">' + s.han + ' ' + s.rom + '</span>, the year turns on <b>' + kw + '</b>.';
+  var yearLine = 'And 2027? The Yin Fire Goat is already padding through the glass. For your Day Master <span class="t-han">' + s.han + ' ' + s.rom + '</span>, the year turns on <b>' + kw + '</b>. For the ' + z.en + ' of your birth year: ' + z.y27;
 
   var html = '<section class="card oracle-card" id="oracle-card">';
   html += '<div class="oracle-head">' +
       '<div class="oracle-avatar" aria-hidden="true"><svg viewBox="0 0 320 340"><use href="#sv-oracle"/></svg></div>' +
       '<div><div class="eyebrow">Grandma’s Crystal-Ball Reading</div><h2 class="sec-title">The glass has spoken</h2>' +
         '<div class="oracle-tags">' +
+          '<span class="oracle-tag"><span class="t-han">' + z.han + '</span>&nbsp;' + z.en + '</span>' +
           '<span class="oracle-tag"><span class="t-han">' + s.han + '</span>&nbsp;' + s.rom + ' · ' + e.en + '</span>' +
           (mbti ? '<span class="oracle-tag">' + esc(mbti) + '</span>' : '<span class="oracle-tag">MBTI · not sure</span>') +
           (blood ? '<span class="oracle-tag">Blood ' + blood + '</span>' : '<span class="oracle-tag">Blood · not sure</span>') +
@@ -2135,16 +2349,18 @@ function oracleReadingHTML(ch, pro) {
       '</div>' +
     '</div>';
   html += '<p class="oracle-voice">“Come closer, dear… let me look into the glass.”</p>';
+  html += '<div class="oracle-tier"><span class="ot-pill">Free · Basic Reading</span><span>zodiac animal · Day Master &amp; elements · MBTI · blood type · 2027 glimpse</span></div>';
 
-  html += '<div class="oracle-thread"><h4>The first thread · Day Master &amp; the five elements</h4><p>' + t1 + '</p></div>';
-  html += '<div class="oracle-thread"><h4>The second thread · your letters</h4><p>' + t2 + '</p></div>';
-  html += '<div class="oracle-thread"><h4>The third thread · your blood type</h4><p>' + t3 + '</p></div>';
-  html += '<div class="oracle-braid"><h4>When the three braid together</h4><p>' + braid + '</p></div>';
+  html += '<div class="oracle-thread"><h4>The first thread · your zodiac animal</h4><p>' + t0 + '</p></div>';
+  html += '<div class="oracle-thread"><h4>The second thread · Day Master &amp; the five elements</h4><p>' + t1 + '</p></div>';
+  html += '<div class="oracle-thread"><h4>The third thread · your letters</h4><p>' + t2 + '</p></div>';
+  html += '<div class="oracle-thread"><h4>The fourth thread · your blood type</h4><p>' + t3 + '</p></div>';
+  html += '<div class="oracle-braid"><h4>When the four braid together</h4><p>' + braid + '</p></div>';
   html += '<div class="oracle-thread"><h4>Her word on 2027</h4><p>' + yearLine + '</p></div>';
 
   if (pro) {
     html += '<div class="oracle-veil is-open">' +
-      '<div class="v-title">' + ico('ic-key') + 'The veil is lifted · Pro</div>' +
+      '<div class="v-title">' + ico('ic-key') + 'Deeper Crystal-Ball reading · Pro unlocked</div>' +
       '<p>The key is in your hand, so the glass opens all the way. ' + prof.year27 + ' Your deep forecast — Career &amp; Wealth, Love &amp; Relationships, Health &amp; Energy — is waiting in the 2027 tab, and the Match tab will weigh a second chart against yours.</p>' +
       '<div class="oracle-actions">' +
         '<button class="btn btn-ghost btn-sm" type="button" data-action="go-tab" data-tab="2027">Read the 2027 forecast</button>' +
@@ -2152,10 +2368,17 @@ function oracleReadingHTML(ch, pro) {
       '</div>' +
     '</div>';
   } else {
-    html += '<div class="oracle-veil">' +
-      '<div class="v-title">' + ico('ic-lock') + 'Beyond the veil · Pro</div>' +
-      '<p>That is as far as the glass will show for free. The deep 2027 forecast — Career &amp; Wealth, Love &amp; Relationships, Health &amp; Energy — and the harmony between two charts stay behind the Pro veil. Five dollars buys the key; the glass does the rest.</p>' +
-      '<div class="oracle-actions"><button class="btn btn-seal btn-sm" type="button" data-action="open-upgrade">' + ico('ic-key') + 'Unlock the full reading · $5</button></div>' +
+    html += '<div class="oracle-veil oracle-upgrade">' +
+      '<div class="v-title">' + ico('ic-key') + 'Go deeper · Four Pillars Pro</div>' +
+      '<p class="veil-lead">Grandma has given you your complete Basic Reading — zodiac animal, Day Master and elements, MBTI and blood type, and a glimpse of 2027. <b>Unlock the deeper Crystal-Ball reading for $5 one-time</b> on Gumroad and see what else the glass holds:</p>' +
+      '<ul class="veil-list">' +
+        '<li>' + ico('ic-chart') + '<span><b>The full 4-Pillar Matrix</b> — Year, Month and Hour pillars with Ten Gods and the elemental interaction summary.</span></li>' +
+        '<li>' + ico('ic-year') + '<span><b>The 2027 Deep Forecast</b> — Career &amp; Wealth, Love &amp; Relationships, and Health &amp; Energy, written for your Day Master.</span></li>' +
+        '<li>' + ico('ic-match') + '<span><b>The Compatibility Match</b> — an Element Harmony score and reading for two charts.</span></li>' +
+        '<li>' + ico('ic-spark') + '<span><b>No banner, forever</b> — the upgrade banner disappears for good.</span></li>' +
+      '</ul>' +
+      '<div class="oracle-actions"><button class="btn btn-seal btn-sm btn-block" type="button" data-action="open-upgrade">' + ico('ic-key') + 'Unlock the deeper reading · $5 one-time</button></div>' +
+      '<p class="veil-note">One-time $5 on Gumroad · your license key stays on this device · no subscription.</p>' +
     '</div>';
   }
   html += '<p class="oracle-foot">Grandma reads for warmth and reflection — a story to keep, not medical, legal or financial advice. Your birth details, letters and blood type stay on this device.</p>';
@@ -2179,6 +2402,7 @@ function renderChart() {
     '<button class="link-btn" type="button" data-action="edit-birth">' + ico('ic-edit') + 'Edit</button>' +
     '</div>';
 
+  html += zodiacCardHTML(ch);
   html += oracleReadingHTML(ch, pro);
 
   html += '<section class="card dm-hero">' +
@@ -2280,9 +2504,9 @@ function render2027() {
       '</div>' +
       '<div class="lock-cover">' +
         '<span class="lock-emblem">' + ico('ic-lock') + '</span>' +
-        '<div class="lock-title">The Year, Read Deeply</div>' +
-        '<p class="lock-sub">Career &amp; Wealth, Love &amp; Relationships, and Health &amp; Energy — written for your Day Master in the Ding-Wei year.</p>' +
-        '<button class="btn btn-seal btn-sm" type="button" data-action="open-upgrade">' + ico('ic-key') + 'Unlock with Pro · $5</button>' +
+        '<div class="lock-title">Go Deeper into 2027</div>' +
+        '<p class="lock-sub">Your 2027 overview above is free. Unlock the deeper Crystal-Ball reading — Career &amp; Wealth, Love &amp; Relationships, and Health &amp; Energy, written for your Day Master in the Ding-Wei year — for $5 one-time on Gumroad.</p>' +
+        '<button class="btn btn-seal btn-sm" type="button" data-action="open-upgrade">' + ico('ic-key') + 'Unlock Deep Forecast · $5</button>' +
       '</div>' +
     '</div>';
   }
@@ -2316,8 +2540,8 @@ function matchLockedHTML() {
       '<div class="lock-cover">' +
         '<span class="lock-emblem">' + ico('ic-lock') + '</span>' +
         '<div class="lock-title">Compatibility</div>' +
-        '<p class="lock-sub">Enter a second person’s birth date and Four Pillars reads the harmony between your two charts — element score, stem and branch chemistry, and advice for the two of you.</p>' +
-        '<button class="btn btn-seal btn-sm" type="button" data-action="open-upgrade">' + ico('ic-key') + 'Unlock with Pro · $5</button>' +
+        '<p class="lock-sub">Unlock the deeper Crystal-Ball reading for $5 one-time: enter a second person’s birth date and Four Pillars reads the harmony between your two charts — Element Harmony score, stem and branch chemistry, and advice for the two of you.</p>' +
+        '<button class="btn btn-seal btn-sm" type="button" data-action="open-upgrade">' + ico('ic-key') + 'Unlock Compatibility · $5</button>' +
       '</div>' +
     '</div>';
 }
@@ -2897,6 +3121,8 @@ function boot() {
     setOracleDelay: function (ms) { oracleDelayMs = (typeof ms === 'number') ? ms : oracleDelayMs; this.ORACLE_MS = oracleDelayMs; return oracleDelayMs; },
     finishOracle: finishOracleReveal,
     oracleReading: oracleReadingHTML,
+    zodiac: ZODIAC,
+    zodiacOf: zodiacOf,
     mbtiTypes: MBTI_TYPES
   };
 }

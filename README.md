@@ -1,8 +1,8 @@
 # Four Pillars — Eastern Birth Chart & Five Elements (Web App / PWA)
 
-A refined, hanji-and-ink English web app that reads your **Four Pillars (四柱)** — Day Master, Five Elements balance, the **2027 Ding-Wei (丁未) Yin Fire Goat** forecast and **compatibility** — entirely in the browser. Enter an optional **MBTI** and **blood type** and **Grandma's Crystal-Ball Reading** braids all three into her warm, teasing oracle voice (with a brief crystal-ball shimmer on first reveal).
+A refined, hanji-and-ink English web app that reads your **Four Pillars (四柱)** — Day Master, Five Elements balance, the **2027 Ding-Wei (丁未) Yin Fire Goat** forecast and **compatibility** — entirely in the browser. Your Year Pillar's branch gives your **12 Zodiac Animal** badge (Year of the Horse · 午 and onward, all twelve), and with an optional **MBTI** and **blood type**, **Grandma's Crystal-Ball Reading** weaves all four — zodiac animal, Day Master/element, MBTI and blood type — into her warm, teasing oracle voice (with a brief crystal-ball shimmer on first reveal).
 
-- **Files:** `index.html` (self-contained app: HTML + CSS + JS + vector emblems, including the flat-vector Oracle Grandma illustration), `manifest.json`, `sw.js` (offline cache `four-pillars-v1`), `icons/`.
+- **Files:** `index.html` (self-contained app: HTML + CSS + JS + vector emblems, including the flat-vector Oracle Grandma illustration and 12 Zodiac Animal emblems), `manifest.json`, `sw.js` (offline cache `four-pillars-v1`), `icons/`.
 - **No build step, no server, no account.** Everything is computed client-side and kept in `localStorage`.
 
 ---
@@ -63,7 +63,7 @@ var ENABLE_DEMO_PRO = false; // keep false in production
 | `getState()` / `isPro()` | current state (`birth`, `license`, `tab`, `match`) and Pro flag |
 | `activatePro(key, source)` / `deactivatePro()` / `reset()` | simulate Pro for QA, turn it off again, or clear all data |
 | `openSheet()` / `closeSheet()` / `renderAll()` / `verifyLicense()` | UI controls |
-| `setOracleDelay(ms)` / `finishOracle()` / `oracleReading(ch, pro)` / `mbtiTypes` | crystal-ball reveal timing (0 skips it for QA), skip the gaze overlay, render the oracle card, MBTI table |
+| `setOracleDelay(ms)` / `finishOracle()` / `oracleReading(ch, pro)` / `mbtiTypes` / `zodiac` / `zodiacOf(ch)` | crystal-ball reveal timing (0 skips it for QA), skip the gaze overlay, render the oracle card, MBTI table, the 12 Zodiac Animal table |
 
 Example (DevTools console):
 
