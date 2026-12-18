@@ -6,12 +6,16 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#FAF6EE",
   "theme_color": "#FAF6EE",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["lifestyle", "books", "entertainment"],
+  "categories": [
+    "lifestyle",
+    "books",
+    "entertainment"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
