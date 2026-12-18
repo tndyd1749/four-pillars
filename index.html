@@ -513,6 +513,22 @@ svg use { pointer-events: none; }
 .pro-active-box b { display: block; font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.15; }
 .pro-active-box > div > span { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
 
+/* ---------- Keepsake PDF add-on ---------- */
+.pdf-btn { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; margin-top: 12px; padding: 14px 15px; cursor: pointer; color: var(--ink); background: linear-gradient(180deg, #FBF6EA 0%, var(--paper-2) 100%); }
+.pdf-btn .pdf-ic { width: 38px; height: 38px; flex: 0 0 auto; border: 1px solid var(--line-2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--seal); background: rgba(250, 246, 238, .9); }
+.pdf-btn .pdf-ic .ico { width: 17px; height: 17px; }
+.pdf-btn .pdf-tx { flex: 1; min-width: 0; display: block; }
+.pdf-btn .pdf-title { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.1; }
+.pdf-btn .pdf-sub { display: block; font-size: 10.5px; line-height: 1.45; color: var(--muted); margin-top: 3px; }
+.pdf-btn .pdf-go { width: 18px; height: 18px; color: var(--seal); flex: 0 0 auto; }
+.pdf-badge { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 2px; background: var(--seal); color: var(--paper); font-family: var(--sans); font-size: 8.5px; font-weight: 700; letter-spacing: .08em; line-height: 1.3; white-space: nowrap; }
+.pdf-badge.is-on { background: #3E6B47; }
+.pdf-inside-head { display: block; margin: 18px 0 0; }
+.pdf-list { margin: 12px 0 14px; }
+.pdf-privacy { display: flex; align-items: flex-start; gap: 8px; padding: 11px 12px; border: 1px solid var(--line); border-left: 2px solid var(--seal); border-radius: 3px; background: var(--paper-2); font-size: 11px; line-height: 1.5; color: var(--ink-soft); }
+.pdf-privacy .ico { width: 14px; height: 14px; color: var(--seal); margin-top: 2px; flex: 0 0 auto; }
+.pdf-privacy b { color: var(--ink); font-weight: 700; }
+
 /* ---------- Toast ---------- */
 .toast {
   position: absolute; left: 50%; bottom: calc(var(--tab-h) + var(--safe-b) + 70px); z-index: 60;
@@ -645,12 +661,13 @@ svg use { pointer-events: none; }
 .chart-main > .profile-bar { order: 2; }
 .chart-main > .zodiac-card { order: 3; margin-top: 0; }
 .chart-side > .oracle-card { order: 4; margin-top: 12px; }
-.chart-main > .dm-hero { order: 5; margin-top: 12px; }
-.chart-main > .sec-pillars { order: 6; }
-.chart-main > .pillars-card { order: 7; }
-.chart-main > .sec-elements { order: 8; }
-.chart-main > .el-card { order: 9; }
-.chart-side > .y-link { order: 10; margin-top: 12px; }
+.chart-side > .pdf-btn { order: 5; margin-top: 12px; }
+.chart-main > .dm-hero { order: 6; margin-top: 12px; }
+.chart-main > .sec-pillars { order: 7; }
+.chart-main > .pillars-card { order: 8; }
+.chart-main > .sec-elements { order: 9; }
+.chart-main > .el-card { order: 10; }
+.chart-side > .y-link { order: 11; margin-top: 12px; }
 
 /* ---------- 2027 / Match / About wrappers (mobile: original single column) ---------- */
 .y27-cols { display: flex; flex-direction: column; }
@@ -693,6 +710,7 @@ svg use { pointer-events: none; }
   .chart-main > .zodiac-card { margin-top: 12px; }
   .chart-main > .sec-head { margin-top: 22px; }
   .chart-side > .oracle-card { margin-top: 0; }
+  .chart-side > .pdf-btn { margin-top: 12px; }
   .chart-side > .y-link { margin-top: 14px; }
   .chart-head .chart-title { font-size: 34px; }
   .dm-name { font-size: 38px; }
@@ -924,6 +942,13 @@ svg use { pointer-events: none; }
         <rect x="2.5" y="5" width="13" height="9.5" rx="1.2"/>
         <path d="M6.5 18h5M9 14.5V18"/>
         <rect x="16.5" y="9" width="5" height="10" rx="1.2"/>
+      </g>
+    </symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.5v11.2"/>
+        <path d="m7.4 10.4 4.6 4.5 4.6-4.5"/>
+        <path d="M4.2 17.2v1.6c0 .9.7 1.7 1.7 1.7h12.2c.9 0 1.7-.8 1.7-1.7v-1.6"/>
       </g>
     </symbol>
 
@@ -1270,6 +1295,11 @@ svg use { pointer-events: none; }
     <button class="sheet-close" type="button" data-action="close-sheet" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#ic-close"/></svg></button>
     <div class="sheet-body" id="sync-sheet-body"></div>
   </div>
+  <div class="sheet sheet-pdf" id="sheet-pdf" role="dialog" aria-modal="true" aria-labelledby="pdf-sheet-title">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close" type="button" data-action="close-sheet" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#ic-close"/></svg></button>
+    <div class="sheet-body" id="pdf-sheet-body"></div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
@@ -1287,6 +1317,8 @@ svg use { pointer-events: none; }
    ============================================================ */
 var GUMROAD_PRODUCT_ID = 'O_1taMA3Rn4i8IsIaKlwnw==';
 var GUMROAD_PRODUCT_URL = 'https://tndyd1749.gumroad.com/l/four-pillars-pro';
+var PDF_PRODUCT_ID = '75VI0z0kvI_jADB6m6rItQ==';
+var PDF_PRODUCT_URL = 'https://tndyd1749.gumroad.com/l/four-pillars-pdf';
 var ENABLE_DEMO_PRO = false;
 
 /* ============================================================
@@ -2086,7 +2118,7 @@ function ico(id, cls) { return '<svg class="ico' + (cls ? ' ' + cls : '') + '" a
 function elIco(elIdx, cls) { return ico(ELEMENTS[elIdx].emblem, cls); }
 
 /* ---------- State ---------- */
-function defaultState() { return { birth: null, name: '', wish: '', license: null, tab: 'chart', match: null }; }
+function defaultState() { return { birth: null, name: '', wish: '', license: null, pdfKey: '', pdfPro: false, tab: 'chart', match: null }; }
 var state = defaultState();
 
 function loadState() {
@@ -2095,11 +2127,14 @@ function loadState() {
     if (!raw) return;
     var p = JSON.parse(raw);
     if (!p || typeof p !== 'object') return;
+    var storedPdfKey = (typeof p.pdfKey === 'string') ? p.pdfKey.trim().slice(0, 120) : '';
     state = {
       birth: (p.birth && typeof p.birth.date === 'string') ? p.birth : null,
       name: (typeof p.name === 'string') ? p.name.replace(/\s+/g, ' ').trim().slice(0, 40) : '',
       wish: (typeof p.wish === 'string') ? p.wish.replace(/\s+/g, ' ').trim().slice(0, 100) : '',
       license: (p.license && p.license.key) ? p.license : null,
+      pdfKey: storedPdfKey,
+      pdfPro: !!p.pdfPro && !!storedPdfKey,
       tab: (typeof p.tab === 'string') ? p.tab : 'chart',
       match: (p.match && typeof p.match.date === 'string') ? p.match : null
     };
@@ -2613,6 +2648,7 @@ function renderChart() {
     '<div class="p-meta">' + (ch.input.hasTime ? fmtClock(ch.input.hh, ch.input.mm) + ' UTC+9' : 'Time unknown') + ' · ' + ch.sajuYear + ' ' + yearPillarName(ch.sajuYear) + '</div></div>' +
     '<div class="profile-actions">' +
       '<button class="link-btn" type="button" data-action="open-sync">' + ico('ic-sync') + 'Sync</button>' +
+      '<button class="link-btn" type="button" data-action="pdf-download" aria-label="Download Keepsake PDF">' + ico('ic-download') + 'PDF</button>' +
       '<button class="link-btn" type="button" data-action="edit-birth">' + ico('ic-edit') + 'Edit</button>' +
     '</div>' +
     '</div>';
@@ -2650,6 +2686,7 @@ function renderChart() {
   /* Right column (wide screens) — Grandma's Crystal-Ball Reading, her word on 2027, Pro prompt */
   html += '<div class="chart-side">';
   html += oracleReadingHTML(ch, pro);
+  html += pdfButtonHTML('pdf-btn-chart');
   html += '<button class="card y-link" type="button" data-action="go-tab" data-tab="2027">' +
     '<div><div class="yl-label">The year ahead</div><div class="yl-title">2027 · <em>Yin Fire Goat</em></div></div>' +
     ico('ic-arrow') + '</button>';
@@ -2991,6 +3028,8 @@ function renderAbout() {
 
   cards += syncCardHTML();
 
+  cards += pdfAboutCardHTML();
+
   cards += '<section class="card about-card">' +
     '<h3>Four Pillars Pro</h3>' +
     '<div class="license-box">' +
@@ -3165,6 +3204,7 @@ function renderUpgradeSheet() {
 function openSheet() {
   sheetMsg = { text: '', type: '' };
   var sy = $('sheet-sync'); if (sy) sy.classList.remove('open');
+  var sp = $('sheet-pdf'); if (sp) sp.classList.remove('open');
   renderUpgradeSheet();
   $('sheet-upgrade').classList.add('open');
   $('scrim').classList.add('open');
@@ -3173,9 +3213,10 @@ function openSheet() {
   if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
 }
 function closeSheet() {
-  var up = $('sheet-upgrade'), sy = $('sheet-sync'), sc = $('scrim');
+  var up = $('sheet-upgrade'), sy = $('sheet-sync'), sp = $('sheet-pdf'), sc = $('scrim');
   if (up) up.classList.remove('open');
   if (sy) sy.classList.remove('open');
+  if (sp) sp.classList.remove('open');
   if (sc) sc.classList.remove('open');
 }
 
@@ -3212,11 +3253,12 @@ function resetAll() {
 /* Verify a Gumroad license key WITHOUT counting a device use
    (increment_uses_count = false), so one $5 key works across the buyer’s
    phone, tablet and PC alike instead of hitting a single-use lock. */
-function verifyKeyWithGumroad(key) {
+function verifyKeyWithGumroad(key, productId) {
   return new Promise(function (resolve) {
-    if (!isGumroadConfigured()) { resolve({ ok: false, reason: 'config', message: 'License verification is not connected yet.' }); return; }
+    var pid = productId || GUMROAD_PRODUCT_ID;
+    if (!pid || /REPLACE|YOUR_|XXXX|PASTE/i.test(pid)) { resolve({ ok: false, reason: 'config', message: 'License verification is not connected yet.' }); return; }
     var body = new URLSearchParams();
-    body.set('product_id', GUMROAD_PRODUCT_ID);
+    body.set('product_id', pid);
     body.set('license_key', key);
     body.set('increment_uses_count', 'false');
 
@@ -3656,6 +3698,7 @@ function buildSyncData() {
     d.x = x;
   }
   if (state.license && state.license.key) d.k = state.license.key;
+  if (state.pdfKey) d.p = state.pdfKey;
   return d;
 }
 function buildSyncCode() { return base64UrlEncode(JSON.stringify(buildSyncData())); }
@@ -3683,7 +3726,7 @@ function cleanSyncText(v, max) {
 /* Apply a decoded sync object onto the local state. Returns true when valid. */
 function applySyncData(data) {
   if (!data || typeof data !== 'object') return false;
-  var next = { birth: null, name: '', wish: '', license: state.license, tab: 'chart', match: null };
+  var next = { birth: null, name: '', wish: '', license: state.license, pdfKey: state.pdfKey, pdfPro: state.pdfPro, tab: 'chart', match: null };
   next.name = cleanSyncText(data.n, 40);
   next.wish = cleanSyncText(data.w, 100);
   if (typeof data.d === 'string') {
@@ -3701,6 +3744,10 @@ function applySyncData(data) {
     var key = data.k.trim().slice(0, 120);
     var current = (state.license && state.license.key === key && state.license.source === 'gumroad') ? state.license : null;
     next.license = current || { key: key, source: 'sync', activatedAt: Date.now() };
+  }
+  if (typeof data.p === 'string' && data.p.trim()) {
+    next.pdfKey = data.p.trim().slice(0, 120);
+    next.pdfPro = true;
   }
   state = next;
   return true;
@@ -3739,6 +3786,28 @@ function reverifySyncedLicense(key) {
   });
 }
 
+/* Re-check a synced Keepsake PDF add-on key with Gumroad (no use-count increment). */
+function reverifySyncedPdfKey(key) {
+  verifyKeyWithGumroad(key, PDF_PRODUCT_ID).then(function (r) {
+    if (!state.pdfKey || state.pdfKey !== key) return;
+    if (r.ok) {
+      state.pdfPro = true;
+      saveState();
+      renderAll();
+      return;
+    }
+    if (r.reason === 'invalid' || r.reason === 'revoked') {
+      state.pdfKey = '';
+      state.pdfPro = false;
+      saveState();
+      renderAll();
+      toast('Synced — but this PDF add-on license could not be confirmed with Gumroad.');
+      return;
+    }
+    /* Offline or Gumroad unreachable: keep the restored PDF add-on. */
+  });
+}
+
 function importSyncCode(code) {
   var data = decodeSyncData(code);
   if (!data) return { ok: false, reason: 'decode' };
@@ -3759,6 +3828,9 @@ function consumeSyncFromLocation() {
     toast('Synced from your other device');
     if (state.license && state.license.source === 'sync' && state.license.key) {
       reverifySyncedLicense(state.license.key);
+    }
+    if (res.data && typeof res.data.p === 'string' && state.pdfKey) {
+      reverifySyncedPdfKey(state.pdfKey);
     }
   } else {
     toast('That sync link could not be read.');
@@ -3808,6 +3880,7 @@ function renderSyncSheet() {
 
 function openSyncSheet() {
   var up = $('sheet-upgrade'); if (up) up.classList.remove('open');
+  var sp = $('sheet-pdf'); if (sp) sp.classList.remove('open');
   renderSyncSheet();
   var sy = $('sheet-sync'); if (sy) sy.classList.add('open');
   var sc = $('scrim'); if (sc) sc.classList.add('open');
@@ -3847,6 +3920,674 @@ function copySyncLink() {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(link).then(function () { done(true); }, function () { fallbackCopy(); });
   } else fallbackCopy();
+}
+
+/* ============================================================
+   Keepsake PDF Export — $3 add-on, generated 100% on device
+   - Pure-JS PDF 1.4 writer: every A4 page is drawn on a canvas
+     (warm parchment header, vermilion accent, ink typography,
+     clean word-wrapping, multi-page flow) and embedded as a
+     JPEG (DCTDecode) image. Nothing is uploaded to any server.
+   ============================================================ */
+var pdfSheetMsg = { text: '', type: '' };
+
+function isPdfConfigured() { return !!PDF_PRODUCT_ID && !/REPLACE|YOUR_|XXXX|PASTE/i.test(PDF_PRODUCT_ID); }
+function isPdfPro() { return !!(state.pdfPro && state.pdfKey); }
+
+function pdfBadgeHTML() {
+  return isPdfPro()
+    ? '<span class="pdf-badge is-on">Unlocked</span>'
+    : '<span class="pdf-badge">+$3</span>';
+}
+
+function pdfButtonHTML(id) {
+  return '<button class="card pdf-btn"' + (id ? ' id="' + id + '"' : '') + ' type="button" data-action="pdf-download" aria-label="Download Keepsake PDF">' +
+    '<span class="pdf-ic" aria-hidden="true">' + ico('ic-download') + '</span>' +
+    '<span class="pdf-tx">' +
+      '<span class="pdf-title">Download Keepsake PDF ' + pdfBadgeHTML() + '</span>' +
+      '<span class="pdf-sub">A keepsake A4 PDF of your whole reading — generated on your device, never uploaded.</span>' +
+    '</span>' +
+    '<svg class="ico pdf-go" aria-hidden="true"><use href="#ic-arrow"/></svg>' +
+  '</button>';
+}
+
+function pdfInsideListHTML() {
+  return '<li><span class="ul-ic">' + ico('ic-about') + '</span><div><b>Name &amp; birth details</b><span>Your name, birth date and time, and your year pillar.</span></div></li>' +
+    '<li><span class="ul-ic">' + ico('ic-year') + '</span><div><b>12 Zodiac Animal</b><span>Your Year Pillar\u2019s animal and its 2027 affinity.</span></div></li>' +
+    '<li><span class="ul-ic">' + ico('ic-spark') + '</span><div><b>Day Master &amp; Five Elements</b><span>Your Day Master, archetype, strengths and element balance.</span></div></li>' +
+    '<li><span class="ul-ic">' + ico('ic-chart') + '</span><div><b>4-Pillar Matrix (with Pro)</b><span>Year, Month, Day and Hour pillars with Ten Gods \u2014 included when Four Pillars Pro is active.</span></div></li>' +
+    '<li><span class="ul-ic">' + ico('ic-chart') + '</span><div><b>Grandma\u2019s Crystal-Ball Reading</b><span>All four threads and the braid, in full.</span></div></li>' +
+    '<li><span class="ul-ic">' + ico('ic-year') + '</span><div><b>2027 Word</b><span>Her word on the Yin Fire Goat year ahead.</span></div></li>' +
+    '<li><span class="ul-ic">' + ico('ic-check') + '</span><div><b>Your Wish Blessing</b><span>\u201cYour wish will come true.\u201d</span></div></li>';
+}
+
+function setPdfSheetMsg(text, type) {
+  pdfSheetMsg = { text: text || '', type: type || '' };
+  var m = $('pdf-key-msg');
+  if (m) { m.textContent = pdfSheetMsg.text; m.className = 'sheet-msg ' + pdfSheetMsg.type; }
+}
+
+function renderPdfSheet() {
+  var body = $('pdf-sheet-body');
+  if (!body) return;
+  if (isPdfPro()) {
+    body.innerHTML = '<div class="sheet-head">' +
+        '<span class="seal" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#s-seal"/></svg></span>' +
+        '<h2 id="pdf-sheet-title">Keepsake PDF</h2>' +
+        '<p class="sheet-sub">Your Keepsake PDF add-on is unlocked on this device.</p>' +
+      '</div>' +
+      '<div class="pro-active-box">' +
+        '<span class="seal" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#s-seal"/></svg></span>' +
+        '<div><b>PDF add-on active</b><span>Gumroad license \u00b7 saved on this device \u00b7 unlimited downloads.</span></div>' +
+      '</div>' +
+      '<ul class="unlock-list">' + pdfInsideListHTML() + '</ul>' +
+      '<button class="btn btn-seal btn-block" id="pdf-download-active" type="button" data-action="pdf-download">' + ico('ic-download') + 'Download Keepsake PDF</button>' +
+      '<p class="sheet-fine">Generated 100% on your device \u2014 never uploaded to any server. Saved as ' + esc(pdfFileName()) + '.</p>';
+    return;
+  }
+  var html = '<div class="sheet-head">' +
+      '<span class="seal" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#s-seal"/></svg></span>' +
+      '<h2 id="pdf-sheet-title">Keepsake PDF</h2>' +
+      '<p class="sheet-sub">Your whole reading, typeset on paper. Unlock unlimited on-device Keepsake PDF downloads on your phone, tablet and PC.</p>' +
+      '<div class="price">$3 <small>USD \u00b7 one-time</small></div>' +
+    '</div>' +
+    '<div class="pdf-inside-head eyebrow">What\u2019s inside your Keepsake PDF</div>' +
+    '<ul class="unlock-list pdf-list">' + pdfInsideListHTML() + '</ul>' +
+    '<div class="pdf-privacy">' + ico('ic-shield') + '<span><b>Generated 100% on your device \u2014 never uploaded to any server.</b> Your name, birth details, reading and wish are built into the PDF inside your browser \u2014 nothing is sent to or stored on any server.</span></div>' +
+    '<a class="btn btn-seal btn-block" id="buy-pdf" href="' + esc(PDF_PRODUCT_URL) + '" target="_blank" rel="noopener" style="margin-top:16px">Get PDF Unlock Key \u00b7 $3 ' + ico('ic-arrow') + '</a>' +
+    '<div class="sheet-or">Already purchased?</div>' +
+    '<label class="eyebrow" for="pdf-key-input" style="display:block;margin-bottom:7px">PDF add-on license key</label>' +
+    '<div class="key-row">' +
+      '<input class="input" id="pdf-key-input" type="text" placeholder="Paste your PDF add-on license key" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+      '<button class="btn btn-primary" id="pdf-key-verify" type="button" data-action="verify-pdf-key">Verify</button>' +
+    '</div>' +
+    '<p class="sheet-msg ' + pdfSheetMsg.type + '" id="pdf-key-msg" role="status">' + esc(pdfSheetMsg.text) + '</p>' +
+    '<p class="sheet-fine">One $3 key covers every device \u2014 phone, tablet and PC. Verified with Gumroad without counting extra devices, and saved only on this device.</p>';
+  body.innerHTML = html;
+}
+
+function openPdfSheet() {
+  pdfSheetMsg = { text: '', type: '' };
+  var up = $('sheet-upgrade'), sy = $('sheet-sync');
+  if (up) up.classList.remove('open');
+  if (sy) sy.classList.remove('open');
+  renderPdfSheet();
+  $('sheet-pdf').classList.add('open');
+  $('scrim').classList.add('open');
+  var sb = $('pdf-sheet-body'); if (sb) sb.scrollTop = 0;
+  var inp = $('pdf-key-input');
+  if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) {} }
+}
+
+function activatePdfPro(key, source) {
+  state.pdfKey = key;
+  state.pdfPro = true;
+  saveState();
+  pdfSheetMsg = { text: '', type: '' };
+  renderAll();
+  if ($('sheet-pdf').classList.contains('open')) renderPdfSheet();
+}
+
+function deactivatePdfPro() {
+  state.pdfKey = '';
+  state.pdfPro = false;
+  saveState();
+  renderAll();
+}
+
+function verifyPdfKey() {
+  var input = $('pdf-key-input');
+  var btn = $('pdf-key-verify');
+  if (!input) return;
+  var key = (input.value || '').trim();
+  function resetBtn() { var b = $('pdf-key-verify'); if (b) { b.disabled = false; b.textContent = 'Verify'; } }
+  if (!key) { setPdfSheetMsg('Please paste your PDF add-on license key first.', 'err'); return; }
+  if (!isPdfConfigured()) {
+    setPdfSheetMsg('PDF license verification is not connected yet. Set PDF_PRODUCT_ID in index.html once the Gumroad product exists (see README).', 'err');
+    return;
+  }
+  if (navigator.onLine === false) { setPdfSheetMsg('You are offline. Connect to the internet and try again.', 'err'); return; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Checking'; }
+  setPdfSheetMsg('Checking your PDF add-on license with Gumroad\u2026', 'info');
+
+  verifyKeyWithGumroad(key, PDF_PRODUCT_ID).then(function (r) {
+    if (r.ok) {
+      activatePdfPro(key, 'gumroad');
+      toast('Keepsake PDF unlocked');
+      return;
+    }
+    setPdfSheetMsg((r.reason === 'config' ? 'PDF license verification is not connected yet. Set PDF_PRODUCT_ID in index.html once the Gumroad product exists (see README).' : (r.message || 'That license key was not accepted. Check the key for typos and try again.')), 'err');
+    resetBtn();
+  });
+}
+
+function handlePdfDownload() {
+  if (!state.birth) { toast('Create your chart first'); return; }
+  if (!isPdfPro()) { openPdfSheet(); return; }
+  try {
+    var res = downloadKeepsakePdf();
+    closeSheet();
+    toast('Keepsake PDF downloaded');
+    return res;
+  } catch (e) {
+    toast('Could not build the PDF on this device');
+    return null;
+  }
+}
+
+/* ---------- Keepsake PDF content ---------- */
+function pdfFileName() {
+  var n = String(state.name || '').replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, '-').replace(/[^A-Za-z0-9_-]/g, '').replace(/-+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+  return n ? 'Four-Pillars-' + n + '-Reading.pdf' : 'Four-Pillars-Reading.pdf';
+}
+
+function pdfReadingParts(ch) {
+  var wrap = document.createElement('div');
+  wrap.innerHTML = oracleReadingHTML(ch, isPro());
+  var out = {
+    threads: [],
+    braid: { h: 'When the four braid together', p: '' },
+    word2027: { h: 'Her word on 2027', p: '' },
+    blessing: '',
+    wish: String(state.wish || '').trim()
+  };
+  var nodes = wrap.querySelectorAll('.oracle-thread, .oracle-braid');
+  for (var i = 0; i < nodes.length; i++) {
+    var n = nodes[i];
+    var hEl = n.querySelector('h4'), pEl = n.querySelector('p');
+    var h = hEl ? String(hEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    var p = pEl ? String(pEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    if (/Her word on 2027/i.test(h)) out.word2027 = { h: h, p: p };
+    else if (n.classList.contains('oracle-braid')) out.braid = { h: h, p: p };
+    else out.threads.push({ h: h, p: p });
+  }
+  var bl = wrap.querySelector('#oracle-blessing p');
+  out.blessing = bl ? String(bl.textContent || '').replace(/\s+/g, ' ').trim() : '';
+  return out;
+}
+
+function pdfElementTipText(ch) {
+  var tmp = document.createElement('div');
+  tmp.innerHTML = elementTipHTML(ch);
+  return String(tmp.textContent || '').replace(/\s+/g, ' ').trim();
+}
+
+/* ---------- Keepsake PDF builder: A4 pages drawn on canvas → PDF 1.4 ---------- */
+function buildKeepsakePdf() {
+  if (!state.birth) throw new Error('No chart');
+  var ch = parseChart(state.birth.date, state.birth.time);
+  if (!ch) throw new Error('Invalid birth date');
+  var pro = isPro();
+  var s = STEMS[ch.dmStem], e = ELEMENTS[ch.dmElement];
+  var zi = ch.pillars.year.branchIdx, z = ZODIAC[zi];
+  var userName = String(state.name || '').trim();
+  var parts = pdfReadingParts(ch);
+
+  var W = 1240, H = 1754;      /* A4 at 150 dpi */
+  var M = 96, TOP = 88, BOTTOM = H - 122;
+  var CW = W - M * 2;
+  var INK = '#1E1B18', INK_SOFT = '#3B362F', MUTED = '#7A7266', SEAL = '#8B3A2B';
+  var PAPER = '#FAF6EE', PARCH = '#F1E8D5', CARD = '#FDFBF6', LINE = '#E2D7C5', LINE2 = '#D2C3AC';
+  var SERIF = '"Cormorant Garamond", "Iowan Old Style", Georgia, serif';
+  var SANS = '"Plus Jakarta Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+  var HAN = '"Noto Serif KR", "Noto Serif CJK KR", "Noto Sans CJK KR", serif';
+
+  var pages = [];
+  var ctx = null;
+  var y = TOP;
+
+  function fnt(weight, size, fam) { return weight + ' ' + size + 'px ' + fam; }
+
+  function rr(c, x, yy, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, yy);
+    c.arcTo(x + w, yy, x + w, yy + h, r);
+    c.arcTo(x + w, yy + h, x, yy + h, r);
+    c.arcTo(x, yy + h, x, yy, r);
+    c.arcTo(x, yy, x + w, yy, r);
+    c.closePath();
+  }
+
+  function newPage() {
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    x.fillStyle = PAPER; x.fillRect(0, 0, W, H);
+    var g = x.createRadialGradient(W - 100, 20, 20, W - 100, 20, 680);
+    g.addColorStop(0, 'rgba(139, 58, 43, 0.06)');
+    g.addColorStop(1, 'rgba(139, 58, 43, 0)');
+    x.fillStyle = g; x.fillRect(0, 0, W, 760);
+    pages.push(c);
+    ctx = x;
+    y = TOP;
+  }
+
+  /* letter-spaced single line (works in every browser without ctx.letterSpacing) */
+  function tracked(text, x, baseY, spacing, fontStr, color) {
+    ctx.font = fontStr;
+    ctx.fillStyle = color;
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    var str = String(text);
+    var cx = x;
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charAt(i);
+      ctx.fillText(c, cx, baseY);
+      cx += ctx.measureText(c).width + spacing;
+    }
+    return cx - x - spacing;
+  }
+
+  function wrapLines(text, maxWidth, fontStr) {
+    ctx.font = fontStr;
+    var words = String(text).replace(/\s+/g, ' ').trim().split(' ');
+    var lines = [], line = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (!w) continue;
+      var test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width <= maxWidth || !line) line = test;
+      else { lines.push(line); line = w; }
+    }
+    if (line) lines.push(line);
+    var out = [];
+    for (var j = 0; j < lines.length; j++) {
+      if (ctx.measureText(lines[j]).width <= maxWidth) { out.push(lines[j]); continue; }
+      var l = '';
+      for (var k = 0; k < lines[j].length; k++) {
+        var t2 = l + lines[j].charAt(k);
+        if (ctx.measureText(t2).width > maxWidth && l) { out.push(l); l = lines[j].charAt(k); }
+        else l = t2;
+      }
+      if (l) out.push(l);
+    }
+    return out;
+  }
+
+  function drawPara(text, opts) {
+    opts = opts || {};
+    var size = opts.size || 25;
+    var fam = opts.family || SANS;
+    var weight = opts.weight || 400;
+    var italic = !!opts.italic;
+    var color = opts.color || INK_SOFT;
+    var lh = Math.round(size * (opts.lineHeight || 1.55));
+    var maxW = opts.width || CW;
+    var x = (opts.x != null) ? opts.x : M;
+    var f = (italic ? 'italic ' : '') + fnt(weight, size, fam);
+    var lines = wrapLines(text, maxW, f);
+    for (var i = 0; i < lines.length; i++) {
+      if (y + lh > BOTTOM) newPage();
+      ctx.font = f; ctx.fillStyle = color; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+      ctx.fillText(lines[i], x, y + Math.round(size * 0.84));
+      y += lh;
+    }
+    return y;
+  }
+
+  function sectionHead(kicker, title, opts) {
+    opts = opts || {};
+    var size = opts.size || 48;
+    var need = 34 + Math.round(size * 1.1) + 26;
+    if (y + need > BOTTOM) newPage();
+    tracked(String(kicker).toUpperCase(), M, y + 20, 4.5, fnt(700, 19, SANS), SEAL);
+    y += 34;
+    ctx.font = fnt(600, size, SERIF); ctx.fillStyle = INK; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    ctx.fillText(title, M, y + Math.round(size * 0.88));
+    y += Math.round(size * 1.1) + 4;
+    ctx.fillStyle = SEAL; ctx.fillRect(M, y, 58, 4);
+    y += 22;
+  }
+
+  function hairline(gap) {
+    if (y + (gap || 0) + 20 > BOTTOM) return;
+    ctx.strokeStyle = LINE; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(M, y + ((gap || 0) / 2)); ctx.lineTo(W - M, y + ((gap || 0) / 2)); ctx.stroke();
+    y += (gap || 0);
+  }
+
+  function subLabel(text, color) {
+    if (y + 44 > BOTTOM) newPage();
+    tracked(String(text).toUpperCase(), M, y + 18, 3, fnt(700, 17, SANS), color || MUTED);
+    y += 32;
+  }
+
+  /* ---------- PAGE 1 · header ---------- */
+  newPage();
+  var hdrH = 336;
+  rr(ctx, M, y, CW, hdrH, 18);
+  ctx.fillStyle = PARCH; ctx.fill();
+  ctx.strokeStyle = LINE2; ctx.lineWidth = 2; ctx.stroke();
+  ctx.save(); rr(ctx, M, y, CW, hdrH, 18); ctx.clip(); ctx.fillStyle = SEAL; ctx.fillRect(M, y, CW, 12); ctx.restore();
+
+  /* vermilion seal */
+  var sealS = 132, sealX = M + CW - sealS - 48, sealY = y + 86;
+  rr(ctx, sealX, sealY, sealS, sealS, 14); ctx.fillStyle = 'rgba(139, 58, 43, 0.045)'; ctx.fill();
+  ctx.strokeStyle = SEAL; ctx.lineWidth = 7; rr(ctx, sealX + 3.5, sealY + 3.5, sealS - 7, sealS - 7, 11); ctx.stroke();
+  ctx.font = fnt(700, 50, HAN); ctx.fillStyle = SEAL; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText('四柱', sealX + sealS / 2, sealY + sealS / 2 + 18);
+  ctx.textAlign = 'left';
+
+  tracked('FOUR PILLARS \u00b7 KEEPSAKE READING', M + 48, y + 80, 4.6, fnt(700, 20, SANS), SEAL);
+  var titleTxt = userName ? userName + '\u2019s Keepsake Reading' : 'Your Keepsake Reading';
+  var tsize = 78;
+  ctx.font = fnt(600, tsize, SERIF);
+  while (ctx.measureText(titleTxt).width > CW - 300 && tsize > 40) { tsize -= 4; ctx.font = fnt(600, tsize, SERIF); }
+  ctx.fillStyle = INK; ctx.fillText(titleTxt, M + 48, y + 186);
+
+  var sub1 = 'Born ' + fmtLongDate(ch.input.y, ch.input.m, ch.input.d) + (ch.input.hasTime ? ' \u00b7 ' + fmtClock(ch.input.hh, ch.input.mm) + ' UTC+9' : ' \u00b7 time unknown');
+  var sub2 = 'Year pillar ' + ch.sajuYear + ' ' + yearPillarName(ch.sajuYear) + ' \u00b7 Day Master ' + s.rom + ' \u00b7 ' + e.en;
+  ctx.font = fnt(400, 23, SANS); ctx.fillStyle = '#4B443B';
+  ctx.fillText(sub1, M + 48, y + 246);
+  ctx.font = fnt(600, 22, SANS); ctx.fillStyle = SEAL;
+  ctx.fillText(sub2, M + 48, y + 288);
+  y += hdrH + 46;
+
+  /* ---------- 12 Zodiac Animal ---------- */
+  sectionHead('12 Zodiac Animal \u00b7 Year Pillar', 'Year of the ' + z.en + ' \u00b7 ' + z.han, { size: 46 });
+  drawPara(z.person, { size: 25 });
+  y += 12;
+  subLabel('2027 affinity \u00b7 Yin Fire Goat');
+  drawPara(z.y27, { size: 24, color: INK_SOFT });
+  y += 16;
+  hairline(26);
+
+  /* ---------- Day Master & Five Elements ---------- */
+  sectionHead('Day Master & Five Elements', s.arch);
+  drawPara('\u201c' + s.tag + '\u201d', { size: 31, family: SERIF, weight: 500, italic: true, color: SEAL, lineHeight: 1.3 });
+  y += 10;
+  drawPara(s.han + ' ' + s.rom + ' \u00b7 ' + s.pol + ' ' + e.en + ' Day Master', { size: 22, weight: 700, color: e.color });
+  y += 6;
+  drawPara(s.advice, { size: 24 });
+  y += 18;
+
+  /* element bars */
+  subLabel('Five Elements Balance');
+  var barLabelW = 210, barTrackW = 560, barValW = 200, rowH = 46;
+  for (var ei = 0; ei < 5; ei++) {
+    if (y + rowH > BOTTOM) newPage();
+    var el = ELEMENTS[ei], pct = ch.elementPct[ei];
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    ctx.font = fnt(600, 22, SANS); ctx.fillStyle = INK_SOFT;
+    ctx.fillText(el.en, M, y + 28);
+    ctx.font = fnt(500, 20, HAN); ctx.fillStyle = MUTED;
+    ctx.fillText(el.han, M + 130, y + 28);
+    var tx = M + barLabelW, ty = y + 15;
+    rr(ctx, tx, ty, barTrackW, 16, 8); ctx.fillStyle = '#E9DFCB'; ctx.fill();
+    if (pct > 0) {
+      rr(ctx, tx, ty, Math.max(14, Math.round(barTrackW * pct / 100)), 16, 8); ctx.fillStyle = el.color; ctx.fill();
+    }
+    ctx.font = fnt(600, 21, SANS); ctx.fillStyle = INK;
+    ctx.fillText(ch.elementCounts[ei] + '  \u00b7  ' + pct + '%', tx + barTrackW + 26, y + 29);
+    y += rowH;
+  }
+  var missTxt = ch.missing.length ? ch.missing.map(function (x2) { return ELEMENTS[x2].en; }).join(', ') : 'None';
+  y += 4;
+  drawPara(ch.elementTotal + ' characters read' + (ch.elementTotal === 6 ? ' \u00b7 hour unknown' : '') + '  \u00b7  Missing: ' + missTxt, { size: 21, color: MUTED });
+  y += 8;
+  var tipTxt = pdfElementTipText(ch);
+  if (tipTxt) drawPara(tipTxt, { size: 22, color: INK_SOFT, lineHeight: 1.55 });
+  y += 16;
+  hairline(28);
+
+  /* ---------- 4-Pillar Matrix (Pro) ---------- */
+  if (pro) {
+    sectionHead('Pro \u00b7 Four-Pillar Matrix', 'Year \u00b7 Month \u00b7 Day \u00b7 Hour');
+    var gap = 16, cw = Math.floor((CW - gap * 3) / 4), cardH = 372;
+    if (y + cardH > BOTTOM) newPage();
+    for (var pi = 0; pi < PILLAR_LABELS.length; pi++) {
+      var key = PILLAR_LABELS[pi].key;
+      var pv = makePillarView(ch, key);
+      var cx = M + pi * (cw + gap);
+      rr(ctx, cx, y, cw, cardH, 14); ctx.fillStyle = (key === 'day') ? '#FBF4E6' : CARD; ctx.fill();
+      ctx.strokeStyle = (key === 'day') ? SEAL : LINE; ctx.lineWidth = (key === 'day') ? 2.5 : 1.5; ctx.stroke();
+      tracked(PILLAR_LABELS[pi].en.toUpperCase() + ' \u00b7 ' + PILLAR_LABELS[pi].han, cx + 20, y + 40, 2, fnt(700, 17, SANS), key === 'day' ? SEAL : MUTED);
+      if (!pv) {
+        ctx.font = fnt(600, 28, SERIF); ctx.fillStyle = MUTED; ctx.textAlign = 'center';
+        ctx.fillText('Hour', cx + cw / 2, y + 200);
+        ctx.fillText('unknown', cx + cw / 2, y + 236);
+        ctx.textAlign = 'left';
+        continue;
+      }
+      var st = pv.stem, br = pv.branch;
+      var ste = ELEMENTS[st.el], bre = ELEMENTS[br.el];
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.font = fnt(600, 66, HAN); ctx.fillStyle = INK;
+      ctx.fillText(st.han, cx + cw / 2, y + 128);
+      ctx.font = fnt(600, 21, SANS); ctx.fillStyle = ste.color;
+      ctx.fillText(st.rom + ' \u00b7 ' + st.pol, cx + cw / 2, y + 160);
+      ctx.font = fnt(500, 19, SANS); ctx.fillStyle = MUTED;
+      ctx.fillText(ste.en + ' \u00b7 ' + (key === 'day' ? 'Day Master' : (pv.stemTenGod.han + ' ' + pv.stemTenGod.en)), cx + cw / 2, y + 188);
+      ctx.strokeStyle = LINE; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(cx + 22, y + 208); ctx.lineTo(cx + cw - 22, y + 208); ctx.stroke();
+      ctx.font = fnt(600, 66, HAN); ctx.fillStyle = INK;
+      ctx.fillText(br.han, cx + cw / 2, y + 282);
+      ctx.font = fnt(600, 21, SANS); ctx.fillStyle = bre.color;
+      ctx.fillText(br.rom + ' \u00b7 ' + br.animal, cx + cw / 2, y + 314);
+      ctx.font = fnt(500, 19, SANS); ctx.fillStyle = MUTED;
+      ctx.fillText(bre.en + ' \u00b7 ' + pv.branchTenGod.han + ' ' + pv.branchTenGod.en, cx + cw / 2, y + 342);
+      ctx.textAlign = 'left';
+    }
+    y += cardH + 20;
+    var top = TEN_GOD_GROUPS[ch.topGroup];
+    var maxPct = -1, maxEl = -1;
+    for (var e2 = 0; e2 < 5; e2++) { if (ch.elementPct[e2] > maxPct) { maxPct = ch.elementPct[e2]; maxEl = e2; } }
+    drawPara('Day Master ' + s.han + ' ' + s.rom + ' \u00b7 ' + s.pol + ' ' + e.en + ' \u00b7 ' + ch.strengthLabel + ' (' + ch.supportPct + '% support) \u00b7 Dominant theme: ' + top.en + ' \u00b7 Strongest: ' + ELEMENTS[maxEl].en + ' ' + maxPct + '%', { size: 22, weight: 600, color: INK });
+    y += 6;
+    var tgIds = Object.keys(ch.tenGodCounts).sort(function (a, b) { return ch.tenGodCounts[b] - ch.tenGodCounts[a]; });
+    var tgLine = tgIds.map(function (id) { var n2 = ch.tenGodCounts[id]; return TEN_GODS[id].han + ' ' + TEN_GODS[id].en + (n2 > 1 ? ' \u00d7' + n2 : ''); }).join('  \u00b7  ');
+    drawPara('Ten Gods: ' + tgLine, { size: 21, color: INK_SOFT });
+    y += 12;
+    hairline(28);
+  } else {
+    drawPara('Your full 4-Pillar Matrix (Year, Month, Day and Hour pillars with Ten Gods) is included in your Keepsake PDF when Four Pillars Pro is active.', { size: 22, color: MUTED });
+    y += 12;
+    hairline(28);
+  }
+
+  /* ---------- Grandma's Crystal-Ball Reading ---------- */
+  sectionHead('Grandma\u2019s Crystal-Ball Reading', 'The glass has spoken');
+  drawPara('\u201cCome closer, ' + (userName || 'dear') + '\u2026 let me look into the glass.\u201d', { size: 32, family: SERIF, weight: 500, italic: true, color: SEAL, lineHeight: 1.3 });
+  y += 18;
+
+  for (var ti = 0; ti < parts.threads.length; ti++) {
+    var th = parts.threads[ti];
+    if (y + 120 > BOTTOM) newPage();
+    subLabel(th.h, SEAL);
+    drawPara(th.p, { size: 24, lineHeight: 1.62 });
+    y += 14;
+  }
+
+  /* the braid — boxed callout */
+  if (parts.braid.p) {
+    var braidF = fnt(400, 25, SANS);
+    var braidLines = wrapLines(parts.braid.p, CW - 64, braidF);
+    var braidH = 46 + 28 + braidLines.length * 40 + 22;
+    if (y + braidH > BOTTOM) newPage();
+    rr(ctx, M, y, CW, braidH, 12); ctx.fillStyle = '#FBF8F2'; ctx.fill();
+    ctx.save(); rr(ctx, M, y, CW, braidH, 12); ctx.clip(); ctx.fillStyle = SEAL; ctx.fillRect(M, y, 6, braidH); ctx.restore();
+    ctx.strokeStyle = LINE; ctx.lineWidth = 1.5; rr(ctx, M, y, CW, braidH, 12); ctx.stroke();
+    tracked(String(parts.braid.h).toUpperCase(), M + 32, y + 40, 3, fnt(700, 17, SANS), SEAL);
+    var by = y + 68;
+    ctx.font = braidF; ctx.fillStyle = INK; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    for (var bi = 0; bi < braidLines.length; bi++) {
+      ctx.fillText(braidLines[bi], M + 32, by + 22);
+      by += 40;
+    }
+    y += braidH + 26;
+  }
+
+  /* ---------- 2027 Word ---------- */
+  sectionHead('Your 2027 Word', 'Ding-Wei \u00b7 Yin Fire Goat');
+  if (parts.word2027.p) {
+    drawPara(parts.word2027.p, { size: 24, lineHeight: 1.62 });
+    y += 10;
+  }
+  if (pro && s.year27) {
+    drawPara(s.year27, { size: 24, lineHeight: 1.62, color: INK_SOFT });
+    y += 10;
+  }
+  drawPara(s.keywords.join('  \u00b7  '), { size: 22, weight: 700, color: SEAL });
+  y += 16;
+  hairline(28);
+
+  /* ---------- Your Wish Blessing ---------- */
+  sectionHead('Your Wish Blessing', 'Hold it quietly');
+  var blessTxt = parts.blessing || (parts.wish
+    ? 'And about that wish you placed before the glass \u2014 \u201c' + parts.wish + '\u201d \u2014 keep tending it quietly. Your wish will come true.'
+    : 'Hold onto what you hope for most, dear. Your wish will come true.');
+  var blessF = 'italic 500 36px ' + SERIF;
+  var blessLines = wrapLines(blessTxt, CW - 88, blessF);
+  var blessH = 60 + blessLines.length * 52 + 38;
+  if (y + blessH > BOTTOM) newPage();
+  rr(ctx, M, y, CW, blessH, 14); ctx.fillStyle = '#FBF4E6'; ctx.fill();
+  ctx.strokeStyle = LINE2; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.save(); rr(ctx, M, y, CW, blessH, 14); ctx.clip(); ctx.fillStyle = SEAL; ctx.fillRect(M, y, 6, blessH); ctx.restore();
+  tracked('GRANDMA\u2019S CLOSING BLESSING', M + 44, y + 42, 3, fnt(700, 17, SANS), SEAL);
+  var bly = y + 64;
+  ctx.font = blessF; ctx.fillStyle = INK; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  for (var bli = 0; bli < blessLines.length; bli++) {
+    ctx.fillText(blessLines[bli], M + 40, bly + 34);
+    bly += 52;
+  }
+  y += blessH + 30;
+
+  /* small closing note */
+  drawPara('Four Pillars reads for warmth and reflection \u2014 a keepsake to hold, not medical, legal or financial advice.', { size: 20, color: MUTED });
+
+  /* ---------- footers on every page ---------- */
+  for (var fi = 0; fi < pages.length; fi++) {
+    var pc = pages[fi], fx = pc.getContext('2d');
+    fx.strokeStyle = LINE; fx.lineWidth = 1.5;
+    fx.beginPath(); fx.moveTo(M, H - 84); fx.lineTo(W - M, H - 84); fx.stroke();
+    fx.font = fnt(400, 18, SANS); fx.fillStyle = MUTED; fx.textBaseline = 'alphabetic'; fx.textAlign = 'left';
+    fx.fillText('Four Pillars \u00b7 Keepsake Reading \u2014 generated 100% on your device, never uploaded to any server.', M, H - 52);
+    fx.textAlign = 'right';
+    fx.fillText('Page ' + (fi + 1) + ' of ' + pages.length, W - M, H - 52);
+    fx.textAlign = 'left';
+  }
+
+  /* ---------- assemble a valid PDF 1.4 (JPEG pages, DCTDecode) ---------- */
+  function toBytes(str) {
+    var a = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) a[i] = str.charCodeAt(i) & 0xFF;
+    return a;
+  }
+  function dataUrlToBytes(dataUrl) {
+    var b64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+    var bin = atob(b64);
+    var b = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+    return b;
+  }
+  function pdfStr(str) {
+    var t = String(str);
+    if (/^[\x20-\x7E]*$/.test(t)) return '(' + t.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)') + ')';
+    var hex = 'FEFF';
+    for (var i = 0; i < t.length; i++) {
+      var h = t.charCodeAt(i).toString(16).toUpperCase();
+      while (h.length < 4) h = '0' + h;
+      hex += h;
+    }
+    return '<' + hex + '>';
+  }
+  function pdfDate() {
+    var d = new Date();
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getUTCFullYear() + p2(d.getUTCMonth() + 1) + p2(d.getUTCDate()) + p2(d.getUTCHours()) + p2(d.getUTCMinutes()) + p2(d.getUTCSeconds()) + 'Z';
+  }
+
+  var pageCount = pages.length;
+  var objs = [];           /* 0-based; object id = index + 1 */
+  objs[0] = '<< /Type /Catalog /Pages 2 0 R >>';
+  var kids = [];
+  for (var ki = 0; ki < pageCount; ki++) kids.push((4 + ki * 3) + ' 0 R');
+  objs[1] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + pageCount + ' >>';
+  objs[2] = '<< /Title ' + pdfStr(userName ? userName + '\u2019s Four Pillars Keepsake Reading' : 'Four Pillars Keepsake Reading') +
+    ' /Author (Four Pillars) /Subject (Keepsake Reading) /Creator (Four Pillars web app) /Producer (Four Pillars Keepsake PDF) /CreationDate (D:' + pdfDate() + ') >>';
+
+  var jpegPages = [];
+  for (var ji = 0; ji < pageCount; ji++) {
+    var jurl = pages[ji].toDataURL('image/jpeg', 0.9);
+    var jbytes = dataUrlToBytes(jurl);
+    jpegPages.push(jbytes);
+    var pid = 4 + ji * 3;
+    objs.push([{ str: '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /ProcSet [/PDF /ImageC] /XObject << /Im0 ' + (pid + 2) + ' 0 R >> >> /Contents ' + (pid + 1) + ' 0 R >>' }]);
+    var content = 'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+    objs.push([{ str: '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream' }]);
+    objs.push([{ str: '<< /Type /XObject /Subtype /Image /Width ' + W + ' /Height ' + H + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jbytes.length + ' >>\nstream\n' }, { bin: jbytes }, { str: '\nendstream' }]);
+  }
+
+  var out = [];
+  var offset = 0;
+  function pushBytes(u8) { out.push(u8); offset += u8.length; }
+  function pushStr(str) { pushBytes(toBytes(str)); }
+
+  pushBytes(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2D, 0x31, 0x2E, 0x34, 0x0A, 0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A])); /* %PDF-1.4 + binary comment */
+  var offsets = [0];
+  for (var oi = 0; oi < objs.length; oi++) {
+    offsets[oi + 1] = offset;
+    pushStr((oi + 1) + ' 0 obj\n');
+    var o = objs[oi];
+    if (typeof o === 'string') { pushStr(o + '\nendobj\n'); }
+    else {
+      for (var oi2 = 0; oi2 < o.length; oi2++) {
+        var part = o[oi2];
+        if (typeof part.str === 'string') pushStr(part.str);
+        else pushBytes(part.bin);
+      }
+      pushStr('\nendobj\n');
+    }
+  }
+  var xrefOffset = offset;
+  var xref = 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n';
+  for (var xi = 1; xi <= objs.length; xi++) {
+    var offStr = String(offsets[xi]);
+    while (offStr.length < 10) offStr = '0' + offStr;
+    xref += offStr + ' 00000 n \n';
+  }
+  var trailer = 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R /Info 3 0 R >>\nstartxref\n' + xrefOffset + '\n%%EOF\n';
+  pushStr(xref + trailer);
+
+  var total = 0;
+  for (var ti2 = 0; ti2 < out.length; ti2++) total += out[ti2].length;
+  var pdfBytes = new Uint8Array(total);
+  var pos = 0;
+  for (var ti3 = 0; ti3 < out.length; ti3++) { pdfBytes.set(out[ti3], pos); pos += out[ti3].length; }
+
+  return new Blob([pdfBytes], { type: 'application/pdf' });
+}
+
+function downloadKeepsakePdf() {
+  var blob = buildKeepsakePdf();
+  var filename = pdfFileName();
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = filename; a.rel = 'noopener';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () {
+    try { if (a.parentNode) a.parentNode.removeChild(a); } catch (e) {}
+    try { URL.revokeObjectURL(url); } catch (e) {}
+  }, 4000);
+  return { filename: filename, size: blob.size };
+}
+
+function pdfAboutCardHTML() {
+  return '<section class="card about-card" id="pdf-card">' +
+    '<div class="eyebrow">Keepsake PDF Export</div>' +
+    '<h3 style="margin-top:4px">Your reading, on paper</h3>' +
+    '<p>Save your whole Four Pillars reading as a beautifully typeset A4 keepsake PDF \u2014 ready to print, frame or tuck into a journal. Generated 100% on your device \u2014 never uploaded to any server.</p>' +
+    '<ul class="about-list">' +
+      '<li>' + ico('ic-chart') + '<span><b>What\u2019s inside</b> \u2014 your name, 12 Zodiac Animal, Day Master &amp; Five Elements, 4-Pillar Matrix (with Pro), Grandma\u2019s Crystal-Ball Reading, 2027 Word and Your Wish Blessing.</span></li>' +
+      '<li>' + ico('ic-shield') + '<span><b>Zero server storage</b> \u2014 the PDF is built inside your browser and saved straight to your device.</span></li>' +
+      (isPdfPro()
+        ? '<li>' + ico('ic-check') + '<span><b>PDF add-on active</b> \u2014 unlimited on-device downloads on this device. One key covers phone, tablet and PC.</span></li>'
+        : '<li>' + ico('ic-key') + '<span><b>$3 one-time add-on</b> \u2014 unlocked with a Gumroad license key; one key covers phone, tablet and PC.</span></li>') +
+    '</ul>' +
+    '<div>' + pdfButtonHTML('pdf-btn-about') + '</div>' +
+    '</section>';
 }
 
 /* ============================================================
@@ -3917,6 +4658,8 @@ function bindEvents() {
     else if (act === 'edit-birth') { ev.preventDefault(); goEditBirth(); }
     else if (act === 'cancel-edit') { ev.preventDefault(); state.tab = 'chart'; saveState(); renderAll(); scrollTop(); }
     else if (act === 'verify-license') { ev.preventDefault(); verifyLicense(); }
+    else if (act === 'verify-pdf-key') { ev.preventDefault(); verifyPdfKey(); }
+    else if (act === 'pdf-download') { ev.preventDefault(); handlePdfDownload(); }
     else if (act === 'demo-pro') { if (ENABLE_DEMO_PRO) activatePro('DEMO-PREVIEW', 'demo'); }
     else if (act === 'match-reset') { ev.preventDefault(); state.match = null; saveState(); renderAll(); scrollTop(); }
   });
@@ -3972,6 +4715,14 @@ function boot() {
     openSyncSheet: openSyncSheet,
     verifyLicense: verifyLicense,
     verifyKeyWithGumroad: verifyKeyWithGumroad,
+    verifyPdfKey: verifyPdfKey,
+    isPdfPro: isPdfPro,
+    activatePdfPro: activatePdfPro,
+    deactivatePdfPro: deactivatePdfPro,
+    openPdfSheet: openPdfSheet,
+    buildKeepsakePdf: buildKeepsakePdf,
+    pdfFileName: pdfFileName,
+    pdfReadingParts: pdfReadingParts,
     buildSyncData: buildSyncData,
     buildSyncCode: buildSyncCode,
     buildSyncLink: buildSyncLink,
@@ -3985,6 +4736,8 @@ function boot() {
     STORAGE_KEY: STORAGE_KEY,
     GUMROAD_PRODUCT_ID: GUMROAD_PRODUCT_ID,
     GUMROAD_PRODUCT_URL: GUMROAD_PRODUCT_URL,
+    PDF_PRODUCT_ID: PDF_PRODUCT_ID,
+    PDF_PRODUCT_URL: PDF_PRODUCT_URL,
     ENABLE_DEMO_PRO: ENABLE_DEMO_PRO,
     ORACLE_MS: oracleDelayMs,
     setOracleDelay: function (ms) { oracleDelayMs = (typeof ms === 'number') ? ms : oracleDelayMs; this.ORACLE_MS = oracleDelayMs; return oracleDelayMs; },

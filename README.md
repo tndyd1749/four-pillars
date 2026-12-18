@@ -6,7 +6,7 @@ A refined, hanji-and-ink English web app that reads your **Four Pillars (四柱)
 
 **Works on phone, tablet and PC.** Phones get the crisp single-column reading; from 800 px wide the app becomes a 1040 px two-column editorial spread (Chart: summary · zodiac · pillars · five elements on the left, Grandma's Crystal-Ball Reading and 2027 on the right; 2027, Match and About also spread into two columns). **Sync Devices** (top-bar Sync button, Chart “Sync”, or the About tab) offers a `#sync=…` link and an inline QR code so your own phone, tablet and PC can pick up the same reading — no server involved.
 
-- **Files:** `index.html` (self-contained app: HTML + CSS + JS + vector emblems, including the flat-vector Oracle Grandma illustration, 12 Zodiac Animal emblems and a tiny built-in QR code generator), `manifest.json`, `sw.js` (offline cache `four-pillars-v3`), `icons/`.
+- **Files:** `index.html` (self-contained app: HTML + CSS + JS + vector emblems, including the flat-vector Oracle Grandma illustration, 12 Zodiac Animal emblems and a tiny built-in QR code generator), `manifest.json`, `sw.js` (offline cache `four-pillars-v4`), `icons/`.
 - **No build step, no server, no account.** Everything is computed client-side and kept in `localStorage`. Syncing moves a profile only through the `#sync=` URL fragment / QR code between the user's own devices.
 
 ---
@@ -36,8 +36,10 @@ Add the resulting link to your Gumroad listing as the demo / hosted URL.
 At the very top of the `<script>` block in `index.html`:
 
 ```js
-var GUMROAD_PRODUCT_ID = 'O_1taMA3Rn4i8IsIaKlwnw=='; // ← your Gumroad product ID
-var GUMROAD_PRODUCT_URL = 'https://tndyd1749.gumroad.com/l/four-pillars-pro'; // ← your product URL
+var GUMROAD_PRODUCT_ID = 'O_1taMA3Rn4i8IsIaKlwnw=='; // ← your Gumroad Pro product ID
+var GUMROAD_PRODUCT_URL = 'https://tndyd1749.gumroad.com/l/four-pillars-pro'; // ← your Pro product URL
+var PDF_PRODUCT_ID = '75VI0z0kvI_jADB6m6rItQ=='; // ← the $3 Keepsake PDF Add-On product ID
+var PDF_PRODUCT_URL = 'https://tndyd1749.gumroad.com/l/four-pillars-pdf'; // ← the $3 add-on product URL
 var ENABLE_DEMO_PRO = false; // keep false in production
 ```
 
@@ -54,6 +56,14 @@ var ENABLE_DEMO_PRO = false; // keep false in production
 5. Pro **removes `#ad-banner` from the DOM entirely**.
 
 > Pro is stored locally and verified at activation time; it is not re-checked on every load (so the app keeps working offline). Verification always sends `increment_uses_count=false`, so one $5 key works on the buyer's phone, tablet and PC without hitting a single-use lock.
+
+### Keepsake PDF Export — $3 one-time add-on
+
+- A separate Gumroad product (`PDF_PRODUCT_ID` / `PDF_PRODUCT_URL`) unlocks **Download Keepsake PDF**: the button sits right below Grandma's Crystal-Ball Reading (and in the Chart actions and About tab) with a **+$3** badge until unlocked.
+- Clicking it while locked opens the **Keepsake PDF sheet** (`#sheet-pdf`): what's inside, the privacy note (“Generated 100% on your device — never uploaded to any server”), the **Get PDF Unlock Key · $3** link and a license-key field verified against Gumroad with `increment_uses_count=false`.
+- Once unlocked (`state.pdfPro` + `state.pdfKey`, saved in `localStorage`), clicking the button builds a real **A4 PDF 1.4** entirely in the browser — warm parchment header, vermilion accent, ink typography, clean word-wrapping and multi-page flow — and downloads it as `Four-Pillars-[Name]-Reading.pdf` (or `Four-Pillars-Reading.pdf`).
+- The PDF carries your name and birth details, 12 Zodiac Animal, Day Master & Five Elements, the 4-Pillar Matrix (when Pro is active), Grandma's Crystal-Ball Reading, your 2027 Word and Your Wish Blessing.
+- The add-on key travels inside the `#sync=` link / QR code (`p` field) and is re-verified on the new device without counting extra uses.
 
 ### Sync Devices (Phone · Tablet · PC, zero server)
 
@@ -74,7 +84,8 @@ var ENABLE_DEMO_PRO = false; // keep false in production
 | `computeMatch(chartA, chartB)` | compatibility result (score, tiers, rows, chemistry, advice) |
 | `getState()` / `isPro()` | current state (`birth`, `name`, `license`, `tab`, `match`) and Pro flag |
 | `activatePro(key, source)` / `deactivatePro()` / `reset()` | simulate Pro for QA, turn it off again, or clear all data |
-| `openSheet()` / `closeSheet()` / `openSyncSheet()` / `renderAll()` / `verifyLicense()` / `verifyKeyWithGumroad(key)` | UI controls and Gumroad verification promise |
+| `openSheet()` / `closeSheet()` / `openSyncSheet()` / `renderAll()` / `verifyLicense()` / `verifyKeyWithGumroad(key, productId?)` | UI controls and Gumroad verification promise |
+| `openPdfSheet()` / `verifyPdfKey()` / `isPdfPro()` / `activatePdfPro(key, source)` / `deactivatePdfPro()` / `buildKeepsakePdf()` / `pdfFileName()` / `pdfReadingParts(ch)` | Keepsake PDF add-on: sheet, Gumroad verify, unlock state, pure-JS PDF blob builder and file name |
 | `buildSyncData()` / `buildSyncCode()` / `buildSyncLink()` / `decodeSyncData(code)` / `applySyncData(data)` / `importSyncCode(code)` / `consumeSyncFromLocation()` | cross-device sync payload, link and import helpers |
 | `qrSvg(text)` / `qrEncode(text)` | built-in QR code generator (SVG string / module matrix) |
 | `setOracleDelay(ms)` / `finishOracle()` / `oracleReading(ch, pro)` / `mbtiTypes` / `zodiac` / `zodiacOf(ch)` | crystal-ball reveal timing (0 skips it for QA), skip the gaze overlay, render the oracle card, MBTI table, the 12 Zodiac Animal table |
@@ -102,6 +113,7 @@ __fourPillars.reset();                          // back to a clean first run
 - Birth details, wish and compatibility entries live only in this browser's `localStorage` — no accounts, no cloud backup, no analytics, no ads.
 - Syncing between your own devices happens only through the `#sync=` URL fragment / QR code, which browsers never transmit to any server.
 - The only outbound requests are **Google Fonts** (typography) and the **Gumroad license verification** when the customer presses Verify (or when a synced Pro key is re-checked). The service worker never intercepts cross-origin requests.
+- The **Keepsake PDF** is drawn and assembled entirely in the browser (canvas → JPEG pages → PDF 1.4) — the PDF file never leaves the device except as the user's own download.
 
 ## 7. Browser support
 
