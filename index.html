@@ -227,6 +227,8 @@ svg use { pointer-events: none; }
 #birth-time-wrap.is-off { opacity: .42; pointer-events: none; }
 
 /* ---------- Profile bar ---------- */
+.chart-head { padding: 2px 2px 12px; border-bottom: 1px solid var(--line-2); margin-bottom: 12px; }
+.chart-head .chart-title { font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.12; letter-spacing: -.01em; color: var(--ink); margin-top: 4px; overflow-wrap: anywhere; }
 .profile-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 2px 14px; }
 .profile-bar .p-date { font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.15; color: var(--ink); }
 .profile-bar .p-meta { font-size: 9.5px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
@@ -970,6 +972,11 @@ svg use { pointer-events: none; }
       <form class="card form-card" id="birth-form" novalidate>
         <h2 id="birth-form-title">Begin with your birth</h2>
         <p class="form-lede" id="birth-form-lede">Your chart is calculated on this device. Nothing is uploaded.</p>
+
+        <div class="field">
+          <label for="in-name">Name <span class="label-opt">optional</span></label>
+          <input class="input" id="in-name" name="name" type="text" maxlength="40" autocomplete="given-name" placeholder="Your name (optional)">
+        </div>
 
         <div class="field">
           <label for="birth-date">Date of birth</label>
@@ -1901,7 +1908,7 @@ function ico(id, cls) { return '<svg class="ico' + (cls ? ' ' + cls : '') + '" a
 function elIco(elIdx, cls) { return ico(ELEMENTS[elIdx].emblem, cls); }
 
 /* ---------- State ---------- */
-function defaultState() { return { birth: null, license: null, tab: 'chart', match: null }; }
+function defaultState() { return { birth: null, name: '', license: null, tab: 'chart', match: null }; }
 var state = defaultState();
 
 function loadState() {
@@ -1912,6 +1919,7 @@ function loadState() {
     if (!p || typeof p !== 'object') return;
     state = {
       birth: (p.birth && typeof p.birth.date === 'string') ? p.birth : null,
+      name: (typeof p.name === 'string') ? p.name.replace(/\s+/g, ' ').trim().slice(0, 40) : '',
       license: (p.license && p.license.key) ? p.license : null,
       tab: (typeof p.tab === 'string') ? p.tab : 'chart',
       match: (p.match && typeof p.match.date === 'string') ? p.match : null
@@ -1943,10 +1951,11 @@ function renderBirthView() {
   $('intro-block').hidden = editing;
   $('birth-form-title').textContent = editing ? 'Your birth details' : 'Begin with your birth';
   $('birth-form-lede').textContent = editing
-    ? 'Update your date, time, MBTI or blood type — your chart, oracle reading and 2027 reading refresh at once.'
+    ? 'Update your name, date, time, MBTI or blood type — your chart, oracle reading and 2027 reading refresh at once.'
     : 'Your chart and Grandma’s crystal-ball reading are calculated on this device. Nothing is uploaded.';
   $('birth-submit').textContent = editing ? 'Update my chart' : 'Reveal my chart';
   $('birth-cancel').hidden = !editing;
+  if ($('in-name')) $('in-name').value = state.name || '';
   var b = state.birth || {};
   $('birth-date').value = b.date || '';
   $('birth-time').value = b.time || '';
@@ -1974,6 +1983,7 @@ function showBirthError(msg) {
   e.hidden = !msg;
 }
 function handleBirthSubmit() {
+  var name = ($('in-name') ? $('in-name').value : '').replace(/\s+/g, ' ').trim().slice(0, 40);
   var date = $('birth-date').value;
   var notime = $('birth-notime').checked;
   var time = notime ? null : ($('birth-time').value || null);
@@ -1983,6 +1993,7 @@ function handleBirthSubmit() {
   var ch = parseChart(date, time);
   if (!ch) { showBirthError('Please check the date and time — that doesn’t look like a real date.'); return; }
   var wasEditing = !!state.birth;
+  state.name = name;
   state.birth = { date: date, time: time, hasTime: !!time, mbti: mbti, blood: blood };
   state.tab = 'chart';
   if (state.match) {
@@ -2295,6 +2306,7 @@ function zodiacCardHTML(ch) {
 
 function oracleReadingHTML(ch, pro) {
   var b = state.birth || {};
+  var userName = String(state.name || '').trim();
   var mbti = String(b.mbti || '').toUpperCase();
   var blood = String(b.blood || '').toUpperCase();
   var s = STEMS[ch.dmStem], e = ELEMENTS[ch.dmElement], prof = s, el = ch.dmElement;
@@ -2334,7 +2346,7 @@ function oracleReadingHTML(ch, pro) {
   braid += 'Finally, ' + ((blood && BLOOD_SYNTH[blood]) ? BLOOD_SYNTH[blood] : BLOOD_UNKNOWN.synth) + ' ' + ELEMENT_CARRY[el];
 
   var kw = prof.keywords.join(', ');
-  var yearLine = 'And 2027? The Yin Fire Goat is already padding through the glass. For your Day Master <span class="t-han">' + s.han + ' ' + s.rom + '</span>, the year turns on <b>' + kw + '</b>. For the ' + z.en + ' of your birth year: ' + z.y27;
+  var yearLine = 'And 2027' + (userName ? ', ' + esc(userName) : '') + '? The Yin Fire Goat is already padding through the glass. For your Day Master <span class="t-han">' + s.han + ' ' + s.rom + '</span>, the year turns on <b>' + kw + '</b>. For the ' + z.en + ' of your birth year: ' + z.y27;
 
   var html = '<section class="card oracle-card" id="oracle-card">';
   html += '<div class="oracle-head">' +
@@ -2348,7 +2360,7 @@ function oracleReadingHTML(ch, pro) {
         '</div>' +
       '</div>' +
     '</div>';
-  html += '<p class="oracle-voice">“Come closer, dear… let me look into the glass.”</p>';
+  html += '<p class="oracle-voice">“Come closer, ' + (userName ? esc(userName) : 'dear') + '… let me look into the glass.”</p>';
   html += '<div class="oracle-tier"><span class="ot-pill">Free · Basic Reading</span><span>zodiac animal · Day Master &amp; elements · MBTI · blood type · 2027 glimpse</span></div>';
 
   html += '<div class="oracle-thread"><h4>The first thread · your zodiac animal</h4><p>' + t0 + '</p></div>';
@@ -2396,6 +2408,11 @@ function renderChart() {
   var prof = s;
 
   var html = '';
+  var userName = String(state.name || '').trim();
+  html += '<div class="chart-head">' +
+    '<div class="eyebrow">Your Chart </div>' +
+    '<h1 class="chart-title">' + (userName ? esc(userName) + "'s Birth Chart" : 'Your Birth Chart') + '</h1>' +
+    '</div>';
   html += '<div class="profile-bar">' +
     '<div><div class="p-date">' + fmtLongDate(ch.input.y, ch.input.m, ch.input.d) + '</div>' +
     '<div class="p-meta">' + (ch.input.hasTime ? fmtClock(ch.input.hh, ch.input.mm) + ' UTC+9' : 'Time unknown') + ' · ' + ch.sajuYear + ' ' + yearPillarName(ch.sajuYear) + '</div></div>' +
@@ -2553,8 +2570,8 @@ function matchFormHTML() {
       '<h2 style="margin-top:8px">Who are you reading?</h2>' +
       '<p class="form-lede">Enter the second person’s birth details. Their chart is compared with yours on Day Master, Day branch and Five Elements.</p>' +
       '<div class="field">' +
-        '<label for="match-name">Name <span class="label-opt">optional</span></label>' +
-        '<input class="input" id="match-name" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Mina">' +
+        '<label for="in-match-name">Partner\'s name <span class="label-opt">optional</span></label>' +
+        '<input class="input" id="in-match-name" type="text" maxlength="40" autocomplete="off" placeholder="Their name (optional)">' +
       '</div>' +
       '<div class="field">' +
         '<label for="match-date">Their date of birth</label>' +
@@ -2588,9 +2605,17 @@ function matchResultHTML(chA, chB, name) {
   var m = computeMatch(chA, chB);
   var sA = STEMS[chA.dmStem], sB = STEMS[chB.dmStem];
   var eA = ELEMENTS[chA.dmElement], eB = ELEMENTS[chB.dmElement];
-  var who = name ? esc(name) : 'Them';
+  var myName = String(state.name || '').trim();
+  var theirName = String(name || '').trim();
+  var who = theirName ? esc(theirName) : 'Them';
+  var pairTitle;
+  if (myName && theirName) pairTitle = esc(myName) + ' &amp; ' + esc(theirName);
+  else if (myName) pairTitle = esc(myName) + ' &amp; Them';
+  else if (theirName) pairTitle = 'You &amp; ' + esc(theirName);
+  else pairTitle = 'Read Two Charts';
+  var youLabel = myName ? esc(myName) : 'You';
 
-  var html = '';
+  var html = '<div class="sec-head"><div><div class="eyebrow">Compatibility </div><h2 class="sec-title">' + pairTitle + '</h2></div></div>';
   html += '<div class="card match-score">' +
     '<div class="eyebrow">Element Harmony </div>' +
     '<div class="ms-num">' + m.score + '<small>/100</small></div>' +
@@ -2600,7 +2625,7 @@ function matchResultHTML(chA, chB, name) {
     '</div>';
 
   html += '<div class="card match-people">' +
-    '<div class="match-person"><div class="mp-who">You</div><div class="mp-name">' + sA.arch + '</div><div class="mp-dm">' + sA.han + ' ' + sA.rom + ' · ' + eA.en + '</div></div>' +
+    '<div class="match-person"><div class="mp-who">' + youLabel + '</div><div class="mp-name">' + sA.arch + '</div><div class="mp-dm">' + sA.han + ' ' + sA.rom + ' · ' + eA.en + '</div></div>' +
     '<svg class="match-link" aria-hidden="true"><use href="#ic-match"/></svg>' +
     '<div class="match-person right"><div class="mp-who">' + who + '</div><div class="mp-name">' + sB.arch + '</div><div class="mp-dm">' + sB.han + ' ' + sB.rom + ' · ' + eB.en + '</div></div>' +
     '</div>';
@@ -2656,7 +2681,7 @@ function handleMatchSubmit() {
   var date = $('match-date').value;
   var notime = $('match-notime').checked;
   var time = notime ? null : ($('match-time').value || null);
-  var name = ($('match-name').value || '').trim().slice(0, 40);
+  var name = ($('in-match-name').value || '').replace(/\s+/g, ' ').trim().slice(0, 40);
   if (!date) { showMatchError('Please enter their date of birth.'); return; }
   var chB = parseChart(date, time);
   if (!chB) { showMatchError('Please check their date and time — that doesn’t look like a real date.'); return; }
@@ -3020,6 +3045,9 @@ function playOracleReveal(done) {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!ov || oracleDelayMs <= 0 || reduce) { if (done) done(); return; }
   oraclePending = done;
+  var userName = String(state.name || '').trim();
+  var whisper = ov.querySelector('.oracle-whisper');
+  if (whisper) whisper.textContent = 'Come closer, ' + (userName || 'dear') + '… let me look into the glass.';
   ov.hidden = false;
   ov.classList.remove('is-out');
   clearTimeout(oracleTimer);

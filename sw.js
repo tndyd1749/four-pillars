@@ -1,10 +1,10 @@
-/* Four Pillars service worker — offline app shell cache (four-pillars-v1).
+/* Four Pillars service worker — offline app shell cache (four-pillars-v2).
    Strategy: network-first for page navigations (a fresh deploy is picked up
    right away, with the cached page as the offline fallback), and
    stale-while-revalidate for same-origin app files. Cross-origin requests
    (Google Fonts, the Gumroad license API) are never intercepted. */
 
-var CACHE_NAME = 'four-pillars-v1';
+var CACHE_NAME = 'four-pillars-v2';
 var APP_SHELL = [
   './',
   './index.html',
